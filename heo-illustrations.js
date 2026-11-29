@@ -136,6 +136,59 @@
         drawArrow(137,29,18);
         drawArrow(137,69,18);
         break;
+      case 'adsorption':
+        lattice(59,60,[0,1,2,3,4,0,2,1,1,4,0,3]);
+        line([[71,43],[71,29],[84,23]],ink,2);
+        sphere(71,32,6,ink);
+        sphere(84,23,6,'#b05249');
+        line([[118,48],[118,35],[132,25],[142,33]],ink,2);
+        sphere(118,36,6,ink);
+        sphere(131,26,6,ink);
+        sphere(142,33,6,'#b05249');
+        label('CO',62,20);
+        label('CH₃CHO',138,16);
+        break;
+      case 'charge':
+        line([[33,18],[33,73],[162,73]],'#76938f');
+        ctx.beginPath();
+        ctx.moveTo(53,72);
+        ctx.lineTo(53,37);
+        ctx.bezierCurveTo(82,32,107,48,143,41);
+        ctx.lineTo(143,72);
+        ctx.closePath();
+        ctx.fillStyle='#afd7e8';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(35,49);
+        ctx.bezierCurveTo(64,21,107,48,160,37);
+        ctx.strokeStyle=blue;
+        ctx.lineWidth=2;
+        ctx.stroke();
+        label('I',22,23);
+        label('t',166,84);
+        label('Q = ∫ I dt',99,64);
+        break;
+      case 'nmr':
+        line([[34,24],[34,72],[159,72]],'#76938f');
+        line([[38,65],[49,65],[53,46],[57,65],[63,65],[66,36],[70,65],[91,65],[96,47],[99,65],[108,65],[112,25],[116,65],[124,65],[127,42],[132,65],[157,65]],blue,1.7);
+        label('NMR',144,30);
+        label('δ',163,85);
+        break;
+      case 'ratio':
+        box(57,15,79,63,'#d9e7ee',8);
+        label('z × F × n',96,35);
+        line([[67,46],[125,46]],ink,1.4);
+        label('Q',96,62);
+        label('× 100',157,50);
+        break;
+      case 'compare':
+        line([[34,13],[34,77],[159,77]],'#76938f');
+        ctx.setLineDash([4,4]);
+        line([[38,73],[151,18]],'#81749a',1.7);
+        ctx.setLineDash([]);
+        [[50,66],[68,53],[86,58],[106,38],[124,36],[141,23]].forEach(([x,y],i)=>sphere(x,y,3,i%2?blue:teal));
+        label('FE',145,91);
+        break;
       case 'products':
         bottle(45,'EtOH',blue,ink);
         bottle(106,'n-PrOH',gold,ink);

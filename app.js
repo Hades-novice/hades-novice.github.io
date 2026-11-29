@@ -86,34 +86,63 @@ function deepAssembleOverview(){
     </details>
   </section>`;
 }
+function heoStage([art,name,caption]){
+  return `<canvas width="384" height="192" data-heo-art="${art}" aria-hidden="true"></canvas>
+    <h4>${name}</h4><p>${caption}</p>`;
+}
+function heoPerformanceFigure(zh){
+  const [title,prediction,measurement,comparison]=zh?[
+    '乙醇与正丙醇 FE：预测与实测',
+    ['模型预测',[
+      ['inputs','构型权重 + ICP','图 1 的后验概率、局域结构和元素组成'],
+      ['adsorption','PFP 吸附候选','CO、乙醛及共吸附态，按构型和位点匹配']
+    ],['models','汇总特征并建模','概率加权汇总结构描述符，比较加入 PFP 能量特征的模型'],['products','预测 FE','分别输出乙醇、正丙醇 FE (%)']],
+    ['实测 FE 换算',[
+      ['charge','电解电荷','对同一采样时间窗的电流积分，得到总电荷 Q'],
+      ['nmr','NMR 产物定量','测得该时间窗内乙醇和正丙醇的物质的量']
+    ],['ratio','按产物分别换算','FE = 100 × 产物对应电荷 / 电解总电荷'],['products','实测 FE','乙醇、正丙醇 FE (%)，用于训练和留出评估']],
+    ['compare','预测与实测对照','按相同样品、工况和产物配对，在留出样品上计算误差。']
+  ]:[
+    'Ethanol and n-propanol FE: prediction and measurement',
+    ['Model prediction',[
+      ['inputs','Weights + ICP','Posterior weights from Figure 1, local structures, and elemental composition'],
+      ['adsorption','PFP adsorption candidates','Match CO, acetaldehyde, and co-adsorption states by structure and site']
+    ],['models','Feature aggregation and modeling','Aggregate structure descriptors using posterior weights and test models with PFP energy features'],['products','Predicted FE','Separate ethanol and n-propanol FE (%) outputs']],
+    ['Measured FE calculation',[
+      ['charge','Electrolysis charge','Integrate current over the sample collection window to obtain total charge Q'],
+      ['nmr','NMR product quantification','Quantify ethanol and n-propanol collected in the same window']
+    ],['ratio','Calculate FE by product','FE = 100 × product-equivalent charge / total electrolysis charge'],['products','Measured FE','Ethanol and n-propanol FE (%) for training and held-out evaluation']],
+    ['compare','Predicted vs. measured','Match sample, condition, and product, then compute error on held-out samples.']
+  ];
+  return `<figure class="heo-flow heo-fe">
+    <figcaption><span>${zh?'图 2':'Figure 2'}</span><h3>${title}</h3></figcaption>
+    <div class="heo-fe-map">
+      ${[prediction,measurement].map(([label,inputs,method,output],index)=>`<div class="heo-fe-lane ${index?'heo-fe-measured':'heo-fe-predicted'}" role="group" aria-label="${label}">
+        <h4 class="heo-fe-label">${label}</h4>
+        <ol class="heo-fe-steps">
+          <li class="heo-fe-sources" aria-label="${zh?'两项输入':'Two inputs'}">
+            ${inputs.map(input=>`<div class="heo-fe-source">${heoStage(input)}</div>`).join('')}
+          </li>
+          <li>${heoStage(method)}</li>
+          <li>${heoStage(output)}</li>
+        </ol>
+      </div>`).join('')}
+      <div class="heo-fe-comparison">${heoStage(comparison)}</div>
+    </div>
+  </figure>`;
+}
 function heoWorkflow(){
   const zh=lang==='zh';
-  const figures=zh?[
-    ['从原子构型到概率分布',[
-      ['composition','实验约束','XRD 晶相 · ICP 整体组成 · XPS 表面组成'],
-      ['structures','候选原子构型','约束采样 → MACE 弛豫 → 结构与能量'],
-      ['spectra','多吸收边谱学拟合','FEFF 模拟谱 + 实测 XANES'],
-      ['probability','构型概率分布','能量先验 + 谱学拟合 → 后验权重']
-    ]],
-    ['从结构概率与组成到产物 FE',[
-      ['inputs','构型权重 + 元素组成','承接图 1 的后验权重，加入 ICP 组成'],
-      ['features','样品级特征','按构型权重汇总局域配位等结构描述符'],
-      ['models','分产物建模','以实测 FE 为标签，分别训练两个模型'],
-      ['products','预测法拉第效率','乙醇 FE (%) · 正丙醇 FE (%)']
-    ]]
+  const stages=zh?[
+    ['composition','实验约束','XRD 晶相 · ICP 整体组成 · XPS 表面组成'],
+    ['structures','候选原子构型','约束采样 → MACE 弛豫 → 结构与能量'],
+    ['spectra','多吸收边谱学拟合','FEFF 模拟谱 + 实测 XANES'],
+    ['probability','构型概率分布','能量先验 + 谱学拟合 → 后验权重']
   ]:[
-    ['From atomic configurations to a probability distribution',[
-      ['composition','Experimental constraints','XRD phases · ICP bulk composition · XPS surface composition'],
-      ['structures','Candidate atomic structures','Constrained sampling → MACE relaxation → structures and energies'],
-      ['spectra','Multi-edge spectral fit','FEFF simulations + measured XANES'],
-      ['probability','Configuration probabilities','Energy prior + spectral fit → posterior weights']
-    ]],
-    ['From structure probabilities and composition to product FE',[
-      ['inputs','Weights + composition','Posterior weights from Figure 1 and ICP composition'],
-      ['features','Sample-level features','Use configuration weights to aggregate local coordination and other descriptors'],
-      ['models','Product-specific models','Train a separate model for each product using measured FE as labels'],
-      ['products','Predicted Faradaic efficiencies','Ethanol FE (%) · n-propanol FE (%)']
-    ]]
+    ['composition','Experimental constraints','XRD phases · ICP bulk composition · XPS surface composition'],
+    ['structures','Candidate atomic structures','Constrained sampling → MACE relaxation → structures and energies'],
+    ['spectra','Multi-edge spectral fit','FEFF simulations + measured XANES'],
+    ['probability','Configuration probabilities','Energy prior + spectral fit → posterior weights']
   ];
   return `<section class="workflow-overview" id="workflow" aria-labelledby="workflow-title">
     <details class="workflow-disclosure" id="heo-disclosure">
@@ -121,14 +150,11 @@ function heoWorkflow(){
         <h2 id="workflow-title">${zh?'高熵氧化物催化剂工作流':'High-entropy oxide catalyst workflow'}</h2>
         <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View details'}</span><span class="workflow-hide">${zh?'收起详情':'Hide details'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
       </summary>
-      ${figures.map(([title,stages],index)=>`<figure class="heo-flow">
-        <figcaption><span>${zh?'图 '+(index+1):'Figure '+(index+1)}</span><h3>${title}</h3></figcaption>
-        <ol class="heo-flow-steps">${stages.map(([art,name,caption])=>`<li>
-          <canvas width="384" height="192" data-heo-art="${art}" aria-hidden="true"></canvas>
-          <h4>${name}</h4><p>${caption}</p>
-        </li>`).join('')}</ol>
-        ${index===1?`<p class="heo-flow-labels"><strong>${zh?'实测标签':'Measured labels'}</strong><span>${zh?'NMR 产品定量 + 同一时间窗的电解总电荷 → 实测 FE (%)':'NMR product quantification + total electrolysis charge for the same time window → measured FE (%)'}</span></p>`:''}
-      </figure>`).join('')}
+      <figure class="heo-flow">
+        <figcaption><span>${zh?'图 1':'Figure 1'}</span><h3>${zh?'从原子构型到概率分布':'From atomic configurations to a probability distribution'}</h3></figcaption>
+        <ol class="heo-flow-steps">${stages.map(stage=>`<li>${heoStage(stage)}</li>`).join('')}</ol>
+      </figure>
+      ${heoPerformanceFigure(zh)}
     </details>
   </section>`;
 }
