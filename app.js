@@ -88,38 +88,47 @@ function deepAssembleOverview(){
 }
 function heoWorkflow(){
   const zh=lang==='zh';
-  const stages=zh?[
-    ['实验约束','用 XRD 确定晶相与候选晶面，用 ICP 约束整体组成；有可定量的 XPS 时加入表面组成。','XRD · ICP · XPS'],
-    ['生成与弛豫','在约束下采样原子排布，用 MACE 弛豫并计算能量，为候选结构建立能量先验。','候选构型 → MACE'],
-    ['模拟与谱学反演','用 FEFF 模拟代表性局域环境的吸收谱，与多吸收边 XANES 实测谱联合拟合，估计后验权重。','FEFF + 实测 XANES'],
-    ['验证与输出','用留出的能量区间检查谱拟合，输出带概率的候选结构及其对应的谱学证据。','留出验证 → 候选结构']
+  const figures=zh?[
+    ['从原子构型到概率分布',[
+      ['composition','实验约束','XRD 晶相 · ICP 整体组成 · XPS 表面组成'],
+      ['structures','候选原子构型','约束采样 → MACE 弛豫 → 结构与能量'],
+      ['spectra','多吸收边谱学拟合','FEFF 模拟谱 + 实测 XANES'],
+      ['probability','构型概率分布','能量先验 + 谱学拟合 → 后验权重']
+    ]],
+    ['从结构概率与组成到产物 FE',[
+      ['inputs','构型权重 + 元素组成','承接图 1 的后验权重，加入 ICP 组成'],
+      ['features','样品级特征','按构型权重汇总局域配位等结构描述符'],
+      ['models','分产物建模','以实测 FE 为标签，分别训练两个模型'],
+      ['products','预测法拉第效率','乙醇 FE (%) · 正丙醇 FE (%)']
+    ]]
   ]:[
-    ['Experimental constraints','Use XRD to identify crystal phases and candidate facets, ICP for bulk composition, and quantitative XPS when available for surface composition.','XRD · ICP · XPS'],
-    ['Sampling and relaxation','Sample atomic arrangements that meet these constraints. Relax them with MACE and use the computed energies to build a prior.','Candidate structures → MACE'],
-    ['Spectral simulation and inference','Use FEFF to simulate spectra of representative local environments. Fit multiple measured XANES edges jointly to estimate posterior weights.','FEFF + measured XANES'],
-    ['Validation and outputs','Check the fit on held-out energy windows and report weighted candidate structures along with their spectral evidence.','Held-out check → weighted structures']
+    ['From atomic configurations to a probability distribution',[
+      ['composition','Experimental constraints','XRD phases · ICP bulk composition · XPS surface composition'],
+      ['structures','Candidate atomic structures','Constrained sampling → MACE relaxation → structures and energies'],
+      ['spectra','Multi-edge spectral fit','FEFF simulations + measured XANES'],
+      ['probability','Configuration probabilities','Energy prior + spectral fit → posterior weights']
+    ]],
+    ['From structure probabilities and composition to product FE',[
+      ['inputs','Weights + composition','Posterior weights from Figure 1 and ICP composition'],
+      ['features','Sample-level features','Use configuration weights to aggregate local coordination and other descriptors'],
+      ['models','Product-specific models','Train a separate model for each product using measured FE as labels'],
+      ['products','Predicted Faradaic efficiencies','Ethanol FE (%) · n-propanol FE (%)']
+    ]]
   ];
   return `<section class="workflow-overview" id="workflow" aria-labelledby="workflow-title">
-    <details class="workflow-disclosure">
+    <details class="workflow-disclosure" id="heo-disclosure">
       <summary>
-        <h2 id="workflow-title">${zh?'从实验谱反推催化剂结构':'Inferring catalyst structures from spectra'}</h2>
+        <h2 id="workflow-title">${zh?'高熵氧化物催化剂工作流':'High-entropy oxide catalyst workflow'}</h2>
         <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View details'}</span><span class="workflow-hide">${zh?'收起详情':'Hide details'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
       </summary>
-      <figure class="heo-flow">
-        <figcaption>${zh?'高熵氧化物（HEO）的同一种元素配比可以对应多种原子排布。HEO-Agent 将候选排布与模拟谱、实测谱联系起来，判断哪些结构更可能解释测到的光谱。':'Many atomic arrangements in a high-entropy oxide (HEO) can share the same composition. HEO-Agent connects candidate arrangements to simulated spectra and asks which structures are most consistent with the measurements.'}</figcaption>
-        <ol class="heo-flow-steps">${stages.map(([title,body,label],i)=>`<li>
-          <div class="heo-flow-top" aria-hidden="true">
-            <span class="heo-flow-step">${i+1}</span>
-            <span class="heo-flow-icon" data-stage="${i}"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
-          <h3>${title}</h3><p>${body}</p><span class="heo-flow-label">${label}</span>
+      ${figures.map(([title,stages],index)=>`<figure class="heo-flow">
+        <figcaption><span>${zh?'图 '+(index+1):'Figure '+(index+1)}</span><h3>${title}</h3></figcaption>
+        <ol class="heo-flow-steps">${stages.map(([art,name,caption])=>`<li>
+          <canvas width="384" height="192" data-heo-art="${art}" aria-hidden="true"></canvas>
+          <h4>${name}</h4><p>${caption}</p>
         </li>`).join('')}</ol>
-        <p class="heo-flow-role"><strong>${zh?'我的贡献':'My contribution'}</strong> ${zh?'独立开发智能体和计算流程，用 LLM 规划与工具调用串联任务，并实现批量调度、断点恢复与结果追溯。实验数据由课题组同学提供。':'I independently developed the agent and computational workflow, using LLM planning and tool calls to coordinate tasks with batch scheduling, restart support, and traceable results. Teammates provided the experimental data.'}</p>
-        <div class="heo-flow-next">
-          <h3>${zh?'待验证：候选结构与产物性能的关系':'Open question: how candidate structures relate to product performance'}</h3>
-          <p>${zh?'用现有 PFP 吸附能筛选候选位点，再用工作态谱学核对。将吸附证据、产物定量和电解电荷按同次实验及时间窗口配对，才能检验候选结构与乙醇、正丙醇法拉第效率（FE）的关系。':'Screen candidate sites with existing PFP adsorption energies, then check them against operando spectroscopy. Align adsorption evidence, product measurements, and electrolysis charge by run and time window to test how candidate structures relate to ethanol and n-propanol Faradaic efficiencies (FE).'}</p>
-        </div>
-      </figure>
+        ${index===1?`<p class="heo-flow-labels"><strong>${zh?'实测标签':'Measured labels'}</strong><span>${zh?'NMR 产品定量 + 同一时间窗的电解总电荷 → 实测 FE (%)':'NMR product quantification + total electrolysis charge for the same time window → measured FE (%)'}</span></p>`:''}
+      </figure>`).join('')}
     </details>
   </section>`;
 }
@@ -172,6 +181,6 @@ function render(){document.documentElement.lang=lang;document.title=(project?pro
 function toast(s){const el=document.querySelector('.toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 function showStep(n,focus=false){step=(n+4)%4;document.querySelectorAll('[data-step]').forEach(b=>{const active=Number(b.dataset.step)===step;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));if(active&&focus)b.focus()});const panel=document.getElementById('method-panel');panel.innerHTML=methodContent();panel.setAttribute('aria-labelledby','step-'+step)}
 function changeSlide(n){slide=Math.min(slideCount-1,Math.max(0,n));const url=new URL(location.href);url.searchParams.set('slide',slide+1===1?'0':String(slide));history.replaceState(null,'',url);render()}
-function bind(){bindWorkflowGallery();const demo=document.getElementById('demo-video');if(demo)document.querySelectorAll('[data-demo-time]').forEach(button=>{button.onclick=()=>{demo.currentTime=Number(button.dataset.demoTime);demo.play().catch(()=>{});};});document.querySelector('.language').onclick=()=>{lang=lang==='en'?'zh':'en';store('honghu-language',lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()};document.querySelector('.menu-toggle').onclick=e=>{const n=document.querySelector('.nav');n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(n.classList.contains('open')))};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const y=scrollY;view=b.dataset.view;store('honghu-view',view);render();window.scrollTo({top:y,behavior:'instant'})});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(data.email);toast(t().copied)}catch{toast(t().copyFailed)}});document.querySelectorAll('[data-step]').forEach(b=>{b.onclick=()=>showStep(Number(b.dataset.step));b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showStep(step+(e.key==='ArrowRight'?1:-1),true)}}});document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>changeSlide(Number(b.dataset.slide)));const prev=document.querySelector('[data-prev]'),next=document.querySelector('[data-next]'),fs=document.querySelector('[data-fullscreen]');if(prev)prev.onclick=()=>changeSlide(slide-1);if(next)next.onclick=()=>changeSlide(slide+1);if(fs)fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast(lang==='zh'?'可按 F11 进入浏览器全屏':'Use F11 for browser full screen')}}}
+function bind(){bindWorkflowGallery();if(project?.id==='heo')window.bindHeoIllustrations();const demo=document.getElementById('demo-video');if(demo)document.querySelectorAll('[data-demo-time]').forEach(button=>{button.onclick=()=>{demo.currentTime=Number(button.dataset.demoTime);demo.play().catch(()=>{});};});document.querySelector('.language').onclick=()=>{lang=lang==='en'?'zh':'en';store('honghu-language',lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()};document.querySelector('.menu-toggle').onclick=e=>{const n=document.querySelector('.nav');n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(n.classList.contains('open')))};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const y=scrollY;view=b.dataset.view;store('honghu-view',view);render();window.scrollTo({top:y,behavior:'instant'})});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(data.email);toast(t().copied)}catch{toast(t().copyFailed)}});document.querySelectorAll('[data-step]').forEach(b=>{b.onclick=()=>showStep(Number(b.dataset.step));b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showStep(step+(e.key==='ArrowRight'?1:-1),true)}}});document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>changeSlide(Number(b.dataset.slide)));const prev=document.querySelector('[data-prev]'),next=document.querySelector('[data-next]'),fs=document.querySelector('[data-fullscreen]');if(prev)prev.onclick=()=>changeSlide(slide-1);if(next)next.onclick=()=>changeSlide(slide+1);if(fs)fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast(lang==='zh'?'可按 F11 进入浏览器全屏':'Use F11 for browser full screen')}}}
 document.addEventListener('keydown',e=>{if(!isInterview||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();changeSlide(slide+1)}if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(slide-1)}if(e.key==='Escape'&&!document.fullscreenElement)location.href=href()});render();if(project?.id==='deepassemble'&&location.hash==='#demo')document.getElementById('demo')?.scrollIntoView();
 })();
