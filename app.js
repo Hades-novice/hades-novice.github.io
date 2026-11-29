@@ -86,6 +86,43 @@ function deepAssembleOverview(){
     </details>
   </section>`;
 }
+function heoWorkflow(){
+  const zh=lang==='zh';
+  const stages=zh?[
+    ['实验约束','用 XRD 确定晶相与候选晶面，用 ICP 约束整体组成；有可定量的 XPS 时加入表面组成。','XRD · ICP · XPS'],
+    ['生成与弛豫','在约束下采样原子排布，用 MACE 弛豫并计算能量，为候选结构建立能量先验。','候选构型 → MACE'],
+    ['模拟与谱学反演','用 FEFF 模拟代表性局域环境的吸收谱，与多吸收边 XANES 实测谱联合拟合，估计后验权重。','FEFF + 实测 XANES'],
+    ['验证与输出','用留出的能量区间检查谱拟合，输出带概率的候选结构及其对应的谱学证据。','留出验证 → 候选结构']
+  ]:[
+    ['Experimental constraints','Use XRD to identify crystal phases and candidate facets, ICP for bulk composition, and quantitative XPS when available for surface composition.','XRD · ICP · XPS'],
+    ['Sampling and relaxation','Sample atomic arrangements that meet these constraints. Relax them with MACE and use the computed energies to build a prior.','Candidate structures → MACE'],
+    ['Spectral simulation and inference','Use FEFF to simulate spectra of representative local environments. Fit multiple measured XANES edges jointly to estimate posterior weights.','FEFF + measured XANES'],
+    ['Validation and outputs','Check the fit on held-out energy windows and report weighted candidate structures along with their spectral evidence.','Held-out check → weighted structures']
+  ];
+  return `<section class="workflow-overview" id="workflow" aria-labelledby="workflow-title">
+    <details class="workflow-disclosure">
+      <summary>
+        <h2 id="workflow-title">${zh?'从实验谱反推催化剂结构':'Inferring catalyst structures from spectra'}</h2>
+        <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View details'}</span><span class="workflow-hide">${zh?'收起详情':'Hide details'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
+      </summary>
+      <figure class="heo-flow">
+        <figcaption>${zh?'高熵氧化物（HEO）的同一种元素配比可以对应多种原子排布。HEO-Agent 将候选排布与模拟谱、实测谱联系起来，判断哪些结构更可能解释测到的光谱。':'Many atomic arrangements in a high-entropy oxide (HEO) can share the same composition. HEO-Agent connects candidate arrangements to simulated spectra and asks which structures are most consistent with the measurements.'}</figcaption>
+        <ol class="heo-flow-steps">${stages.map(([title,body,label],i)=>`<li>
+          <div class="heo-flow-top" aria-hidden="true">
+            <span class="heo-flow-step">${i+1}</span>
+            <span class="heo-flow-icon" data-stage="${i}"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <h3>${title}</h3><p>${body}</p><span class="heo-flow-label">${label}</span>
+        </li>`).join('')}</ol>
+        <p class="heo-flow-role"><strong>${zh?'我的贡献':'My contribution'}</strong> ${zh?'独立开发智能体和计算流程，用 LLM 规划与工具调用串联任务，并实现批量调度、断点恢复与结果追溯。实验数据由课题组同学提供。':'I independently developed the agent and computational workflow, using LLM planning and tool calls to coordinate tasks with batch scheduling, restart support, and traceable results. Teammates provided the experimental data.'}</p>
+        <div class="heo-flow-next">
+          <h3>${zh?'待验证：候选结构与产物性能的关系':'Open question: how candidate structures relate to product performance'}</h3>
+          <p>${zh?'用现有 PFP 吸附能筛选候选位点，再用工作态谱学核对。将吸附证据、产物定量和电解电荷按同次实验及时间窗口配对，才能检验候选结构与乙醇、正丙醇法拉第效率（FE）的关系。':'Screen candidate sites with existing PFP adsorption energies, then check them against operando spectroscopy. Align adsorption evidence, product measurements, and electrolysis charge by run and time window to test how candidate structures relate to ethanol and n-propanol Faradaic efficiencies (FE).'}</p>
+        </div>
+      </figure>
+    </details>
+  </section>`;
+}
 function bindWorkflowGallery(){
   const track=document.getElementById('workflow-track');
   if(!track)return;
@@ -104,7 +141,7 @@ function bindWorkflowGallery(){
     next.disabled=index===total-1;
   },{passive:true});
 }
-function detail(){const p=project,c=text(p),i=data.projects.indexOf(p),prev=data.projects[(i+data.projects.length-1)%data.projects.length],next=data.projects[(i+1)%data.projects.length];return `<main id="main" class="wrap"><div class="detail-head"><div class="breadcrumb"><a href="${href('','work')}">← ${t().back}</a> / ${p.name}</div><div class="eyebrow">${c.meta}</div><h1>${p.name}</h1><div class="detail-subtitle">${c.subtitle}</div><p class="detail-intro">${c.intro}</p><div class="detail-meta"><div><span>${t().role}</span><p>${c.role}</p></div><div><span>${t().context}</span><p>${c.context}</p></div><div><span>${t().status}</span><p>${c.status}</p></div></div></div>${p.id==='deepassemble'?deepAssembleDemo():visual(p,'detail-visual')}<div class="detail-layout"><aside class="detail-aside" aria-label="${lang==='zh'?'页面目录':'On this page'}"><a href="#overview">01 / ${t().overview}</a><a href="#method">02 / ${t().method}</a><a href="#contribution">03 / ${t().contribution}</a><a href="#validation">04 / ${t().validation}</a><a href="#technical">05 / ${t().technical}</a>${p.doi?`<a class="text-link" href="${p.doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a>`:''}</aside><div class="detail-body">${p.id==='deepassemble'?deepAssembleOverview():''}<section id="overview"><h2>${t().overview}</h2><p>${c.overview}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></section><section id="method"><h2>${t().method}</h2><div class="method-nav" role="tablist" aria-label="${t().method}">${c.steps.map((s,j)=>`<button role="tab" data-step="${j}" id="step-${j}" aria-controls="method-panel" aria-selected="${j===step}" class="${j===step?'active':''}"><b>0${j+1}</b>${s.title}</button>`).join('')}</div><div class="method-content" id="method-panel" role="tabpanel" aria-labelledby="step-${step}">${methodContent()}</div><p class="note">${t().workflowNote}</p></section><section id="contribution"><h2>${t().contribution}</h2><div class="contribution"><ul>${c.contributions.map(x=>`<li>${x}</li>`).join('')}</ul></div></section><section id="validation"><h2>${t().validation}</h2><div class="outcome-grid">${c.outcomes.map(o=>`<div class="outcome"><div class="big">${o.big}</div><p>${o.text}</p></div>`).join('')}</div></section><section id="technical"><h2>${t().technical}</h2>${c.technical.map((o,j)=>`<details class="accordion" ${j===0?'open':''}><summary>${o.title}</summary><p>${o.text}</p></details>`).join('')}</section><div class="next-project"><a href="${href(prev.id+'.html')}">← ${prev.name}</a><a href="${href(next.id+'.html')}">${next.name} →</a></div></div></div></main>`}
+function detail(){const p=project,c=text(p),i=data.projects.indexOf(p),prev=data.projects[(i+data.projects.length-1)%data.projects.length],next=data.projects[(i+1)%data.projects.length];return `<main id="main" class="wrap"><div class="detail-head"><div class="breadcrumb"><a href="${href('','work')}">← ${t().back}</a> / ${p.name}</div><div class="eyebrow">${c.meta}</div><h1>${p.name}</h1><div class="detail-subtitle">${c.subtitle}</div><p class="detail-intro">${c.intro}</p><div class="detail-meta"><div><span>${t().role}</span><p>${c.role}</p></div><div><span>${t().context}</span><p>${c.context}</p></div><div><span>${t().status}</span><p>${c.status}</p></div></div></div>${p.id==='deepassemble'?deepAssembleDemo():visual(p,'detail-visual')}<div class="detail-layout"><aside class="detail-aside" aria-label="${lang==='zh'?'页面目录':'On this page'}"><a href="#overview">01 / ${t().overview}</a><a href="#method">02 / ${t().method}</a><a href="#contribution">03 / ${t().contribution}</a><a href="#validation">04 / ${t().validation}</a><a href="#technical">05 / ${t().technical}</a>${p.doi?`<a class="text-link" href="${p.doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a>`:''}</aside><div class="detail-body">${p.id==='deepassemble'?deepAssembleOverview():p.id==='heo'?heoWorkflow():''}<section id="overview"><h2>${t().overview}</h2><p>${c.overview}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></section><section id="method"><h2>${t().method}</h2><div class="method-nav" role="tablist" aria-label="${t().method}">${c.steps.map((s,j)=>`<button role="tab" data-step="${j}" id="step-${j}" aria-controls="method-panel" aria-selected="${j===step}" class="${j===step?'active':''}"><b>0${j+1}</b>${s.title}</button>`).join('')}</div><div class="method-content" id="method-panel" role="tabpanel" aria-labelledby="step-${step}">${methodContent()}</div><p class="note">${t().workflowNote}</p></section><section id="contribution"><h2>${t().contribution}</h2><div class="contribution"><ul>${c.contributions.map(x=>`<li>${x}</li>`).join('')}</ul></div></section><section id="validation"><h2>${t().validation}</h2><div class="outcome-grid">${c.outcomes.map(o=>`<div class="outcome"><div class="big">${o.big}</div><p>${o.text}</p></div>`).join('')}</div></section><section id="technical"><h2>${t().technical}</h2>${c.technical.map((o,j)=>`<details class="accordion" ${j===0?'open':''}><summary>${o.title}</summary><p>${o.text}</p></details>`).join('')}</section><div class="next-project"><a href="${href(prev.id+'.html')}">← ${prev.name}</a><a href="${href(next.id+'.html')}">${next.name} →</a></div></div></div></main>`}
 function interview(){
 const zh=lang==='zh';let content='';
 if(slide===0)content=`<div><div class="eyebrow">${t().eyebrow}</div><h1>${zh?'胡鸿<br>科研与工程经历':'Hong Hu<br>Research & engineering'}</h1><p>${zh?'重庆科技大学 · 电子信息硕士研究生<br>北京大学深圳研究生院 · 新材料学院联培':'Master’s student · Electronic Information, CQUST<br>Joint research training · PKU Shenzhen Graduate School'}</p><div class="tags"><span class="tag">AI for Science</span><span class="tag">Scientific agents</span><span class="tag">Time-series learning</span></div><p>${zh?'预计 2027 年硕士毕业':'Expected master’s completion: 2027'}</p></div><img class="slide-portrait" src="assets/portrait.jpg" alt="${t().name}">`;
