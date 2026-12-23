@@ -11,25 +11,25 @@ window.PORTFOLIO={
       "contact": "Contact",
       "menu": "Open navigation",
       "eyebrow": "Scientific agents · Time-series learning",
-      "hero": "Scientific agents.<br><em>Temporal learning.</em>",
-      "lead": "I am Hong Hu, a master’s student at <strong>Chongqing University of Science and Technology</strong>, undertaking joint research training at <strong>Peking University Shenzhen Graduate School</strong>. I develop scientific agents and machine learning models, connecting observations, computation, and decisions.",
-      "explore": "Explore my work",
+      "hero": "Hong Hu <em>胡鸿</em>",
+      "lead": "I’m a master’s student in Electronic Information at <strong>Chongqing University of Science and Technology</strong>, currently conducting research at the School of Advanced Materials, <strong>Peking University Shenzhen Graduate School</strong>, through a joint training program.<br>I independently developed two AI agents for crystal growth and high-entropy oxide analysis. My two first-author papers cover time-series forecasting and false alarms in industrial gas monitoring.",
+      "explore": "Projects",
       "cv": "Download CV",
       "presentation": "Interview mode",
-      "available": "Expected master’s completion in 2027 · Shenzhen, China",
+      "available": "Shenzhen · Expected graduation in July 2027",
       "noteTitle": "My research thread",
       "noteText": "From observations to models.<br>From models to the next experiment.",
       "fact1": "Visual perception, experiment histories & autonomous decisions",
       "fact2": "Configuration workflows, spectroscopy & inference",
       "fact3": "Periodic modeling, external context & industrial sensing",
-      "selectedTitle": "Selected research & projects",
-      "selectedDesc": "Four projects across scientific automation, materials analysis, and temporal learning.",
+      "selectedTitle": "Selected projects",
+      "selectedDesc": "Experimental decisions, materials analysis and industrial sensing.",
       "research": "Research view",
       "engineering": "Engineering view",
       "read": "Explore project",
       "firstAuthor": "First author",
-      "pubDesc": "Published work on temporal modeling and industrial sensing.",
-      "pubTitle": "Selected publications",
+      "pubDesc": "Time-series forecasting and industrial sensing",
+      "pubTitle": "First-author papers",
       "paper": "Read paper ↗",
       "pub1authors": "Hong Hu, Guorong Chen, Wang Jian, et al.",
       "pub2authors": "Hong Hu, Jingcheng Liu, Bao Zhang, et al.",
@@ -37,14 +37,14 @@ window.PORTFOLIO={
       "education": "Education & research",
       "skills": "What I bring",
       "awards": "Project lead · Municipal and university postgraduate research innovation projects (completed 2026). Team leader · National third prize & provincial first prize, Global Campus AI Algorithm Elite Competition (2024).",
-      "contactTitle": "Let’s discuss a research problem.",
-      "contactText": "Interested in PhD opportunities and research or engineering work involving scientific agents, temporal data, and AI for Science.",
+      "contactTitle": "Get in touch",
+      "contactText": "I’m interested in PhD and R&D opportunities in scientific AI, laboratory automation and time-series modeling after graduation in 2027.",
       "copy": "Copy email",
       "copied": "Email address copied",
       "copyFailed": "Please copy the address shown above",
       "emailAction": "Email me ↗",
       "footer": "Hong Hu · Research portfolio",
-      "updated": "Updated November 2026",
+      "updated": "Updated December 2026",
       "back": "All projects",
       "overview": "Overview",
       "method": "Method & system",
@@ -64,7 +64,10 @@ window.PORTFOLIO={
       "slideHint": "Use ← → to navigate · Esc to return",
       "slideLabel": "Research introduction",
       "downloadEN": "English CV",
-      "downloadZH": "中文简历"
+      "downloadZH": "中文简历",
+      "pub1line": "I arranged observations by period in a 2D grid and incorporated external variables to forecast time series.",
+      "pub2line": "I combined weather observations with readings from multiple gas sensors to identify false alarms.",
+      "demoLink": "Crystal growth demo"
     },
     "zh": {
       "name": "胡鸿",
@@ -75,25 +78,25 @@ window.PORTFOLIO={
       "contact": "联系我",
       "menu": "展开导航",
       "eyebrow": "科研智能体 · 时间序列建模",
-      "hero": "科研智能体与<br><em>时间序列建模。</em>",
-      "lead": "我是胡鸿，<strong>重庆科技大学电子信息硕士研究生</strong>，目前在<strong>北京大学深圳研究生院新材料学院联合培养</strong>。围绕科学实验与工业数据，独立开发科研智能体、机器学习模型和计算分析流程。",
-      "explore": "查看代表项目",
+      "hero": "胡鸿 <em>Hong Hu</em>",
+      "lead": "我在<strong>重庆科技大学</strong>攻读电子信息硕士，目前在<strong>北京大学深圳研究生院新材料学院</strong>联合培养。<br>我独立开发了两套科研智能体软件，分别用于单晶生长自动化和高熵氧化物结构分析。我还以第一作者发表了两篇论文，分别研究时序预测和工业气体监测中的误报识别。",
+      "explore": "查看项目",
       "cv": "下载简历",
       "presentation": "面试演示",
-      "available": "预计 2027 年硕士毕业 · 中国深圳",
+      "available": "深圳 · 预计 2027 年 7 月硕士毕业",
       "noteTitle": "贯穿研究的主线",
       "noteText": "从观测到模型，<br>从模型到下一轮实验。",
       "fact1": "视觉感知、实验历史与自主决策",
       "fact2": "构型计算、谱学模拟与概率分析",
       "fact3": "周期建模、外生信息与工业传感",
-      "selectedTitle": "代表性研究与项目",
-      "selectedDesc": "从科学实验自动化、材料结构分析，到时序建模与工业传感。",
+      "selectedTitle": "代表项目",
+      "selectedDesc": "从实验中的决策问题，到工业现场的传感数据分析。",
       "research": "科研视角",
       "engineering": "工程视角",
       "read": "查看项目详情",
       "firstAuthor": "第一作者",
-      "pubDesc": "围绕时序建模与工业传感开展的已发表研究。",
-      "pubTitle": "代表性论文",
+      "pubDesc": "时序预测与工业传感",
+      "pubTitle": "第一作者论文",
       "paper": "阅读论文 ↗",
       "pub1authors": "胡鸿，陈国荣，王检，等",
       "pub2authors": "胡鸿，刘景城，张宝，等",
@@ -101,14 +104,14 @@ window.PORTFOLIO={
       "education": "教育与科研经历",
       "skills": "我能带来的能力",
       "awards": "项目负责人：重庆市及校级研究生科研创新项目（2026 年结题）。竞赛队长：2024 年全球校园人工智能算法精英大赛全国三等奖、省级一等奖。",
-      "contactTitle": "从一个具体的问题开始交流。",
-      "contactText": "关注科研智能体、时间序列与 AI for Science，期待博士研究及相关科研、工程机会。",
+      "contactTitle": "联系我",
+      "contactText": "欢迎交流材料智能体、实验自动化和时序建模。我也在寻找 2027 年毕业后的博士及研发机会。",
       "copy": "复制邮箱",
       "copied": "邮箱已复制",
       "copyFailed": "请复制上方邮箱地址",
       "emailAction": "发送邮件 ↗",
       "footer": "胡鸿 · 个人研究作品集",
-      "updated": "更新于 2026 年 11 月",
+      "updated": "更新于 2026 年 12 月",
       "back": "全部项目",
       "overview": "项目概述",
       "method": "方法与系统",
@@ -128,7 +131,10 @@ window.PORTFOLIO={
       "slideHint": "使用 ← → 翻页 · Esc 返回主页",
       "slideLabel": "科研经历介绍",
       "downloadEN": "English CV",
-      "downloadZH": "中文简历"
+      "downloadZH": "中文简历",
+      "pub1line": "把一维序列按周期排成二维矩阵，结合外部变量，预测未来的变化。",
+      "pub2line": "将气象记录与多路传感器读数按时间对齐，识别工业气体检测中的误报。",
+      "demoLink": "单晶实验演示"
     }
   },
   "education": [
@@ -210,53 +216,53 @@ window.PORTFOLIO={
       ],
       "en": {
         "meta": "01 / AI FOR SCIENCE · JOINT RESEARCH",
-        "subtitle": "An agent connecting crystal-growth observations to the next experiment.",
-        "summary": "Designed and developed the software linking well-plate images, experiment histories, and LLM-guided decisions. Recommendations have been used in subsequent real experiments.",
-        "engineering": "Built image processing, six-class recognition, bottle-level histories, constrained recommendations, and the software interface to an automated experimental loop.",
-        "role": "Independent system design & software development",
+        "subtitle": "When should we harvest a crystal, and which recipes should we try next?",
+        "summary": "I built software that follows individual vials over time, checks harvest readiness and allocates wells for the next round. Our team connected it to laboratory equipment and completed four automated rounds.",
+        "engineering": "I linked each of 12 wells in a plate image to its vial and instrument logs. The software starts a new timeline after a confirmed replacement, keeping the previous vial’s history separate.",
+        "role": "Sole designer and developer of the agent software",
         "context": "PKU joint research · Ruqiang Zou’s group",
-        "status": "Experimental collaboration and continued validation",
-        "intro": "Crystal-growth decisions depend on more than a single image: the growth history, solvent composition, cap settings, and time already spent all affect what should happen next. I built the agent software to keep those observations connected to the decision process.",
-        "overview": "The system combines visual recognition with structured experiment histories and LLM reasoning. The experimental loop includes automated execution hardware integrated by collaborators. My responsibility is the agent’s software design and implementation, from observations to validated action proposals.",
+        "status": "Four automated rounds completed",
+        "intro": "Two vials prepared with the same recipe can mature at different times. My software decides when to keep observing, harvest or replace each vial. Across rounds, it decides which recipes to repeat and which conditions to explore.",
+        "overview": "I linked photographs, recipes and equipment logs by vial. A vision model classifies morphology, and a multimodal language model reviews the image sequence. The software checks vial identity, liquid state and equipment readiness before requesting an action. My teammates integrated the robotic equipment. Its execution records inform the next decision.",
         "steps": [
           {
-            "title": "Observe",
-            "head": "Extract wells and classify growth states",
-            "body": "Hough circle detection and K-means grid localization identify wells in plate images. EfficientNet-B0 classifies whole-well images into six states. Observation timestamps and well identities remain attached to each prediction.",
-            "formula": "plate image → well crops → state labels + timestamps"
+            "title": "Imaging",
+            "head": "Reading 12 wells from one photograph",
+            "body": "I used Hough circle detection and K-means to map vial openings to a 3 × 4 grid. After exposure and blur checks, EfficientNet-B0 classifies each well. The original image remains available for review.",
+            "formula": "Plate image → 12 wells → time-stamped observations"
           },
           {
-            "title": "Remember",
-            "head": "Track the physical bottle through time",
-            "body": "Histories are indexed by batch, plate, well, and bottle version. New bottles, carried-over bottles, and manual corrections are distinguished so that an existing bottle does not acquire a false new growth age.",
-            "formula": "history = {bottle ID, observations, conditions, corrections}"
+            "title": "Tracking",
+            "head": "Keeping the right history for each vial",
+            "body": "A well can hold several vials in succession. A confirmed replacement starts a new clock. A vial carried into a later round keeps its original start time.",
+            "formula": "Plate + well + vial ID → individual growth history"
           },
           {
-            "title": "Reason",
-            "head": "Ground decisions in conditions and recorded evidence",
-            "body": "The LLM receives structured classifications, solvent ratios, cap settings, and historical observations. Parameter constraints and evidence checks validate recommendations against allowed conditions and experiment records.",
-            "formula": "observation + history + constraints → checked recommendation"
+            "title": "Harvest",
+            "head": "Checking the evidence before harvest",
+            "body": "A multimodal model reviews successive images for morphology and drying. The software checks maturity evidence, vial identity and station status before requesting an action. If the evidence is inconclusive, observation continues.",
+            "formula": "Image sequence + log → action request → execution record"
           },
           {
-            "title": "Close the loop",
-            "head": "Connect the next plan to experimental execution",
-            "body": "Recommendations support nearby solvent-ratio exploration and parallel-bottle validation. Collaborators integrate the execution hardware; new observations return to the agent’s histories for the following cycle.",
-            "formula": "plan → team-integrated execution → new observation"
+            "title": "Planning",
+            "head": "Allocating a limited number of wells",
+            "body": "The planner compares repeatability and the duration of high-quality growth across vials and rounds. It reserves wells for repeats and tests neighboring solvent ratios or cap settings.",
+            "formula": "Growth histories → selected recipes → checked plate layout"
           }
         ],
         "contributions": [
-          "Independently built the software chain from visual recognition and bottle histories to LLM reasoning and plan checks, keeping decisions linked to observations and conditions.",
-          "Extended image classification into longitudinal experiment management, preserving bottle age, carried-over bottles, and manual corrections.",
-          "Implemented LLM planning and tool calls for next-round plans, connected to execution hardware integrated by collaborators for a fully automated feedback loop."
+          "I trained a whole-well classifier and kept images of each vial together when splitting the training and validation sets.",
+          "I linked visual evidence, time-series review and equipment logs so each action can be traced to the observations behind it.",
+          "I wrote the planner that allocates wells to both replication and exploration across rounds."
         ],
         "outcomes": [
           {
-            "big": "6 classes",
-            "text": "Whole-well visual classification implemented with EfficientNet-B0."
+            "big": "11,787",
+            "text": "Individual well observations over four rounds. Each vial could be observed at multiple time points."
           },
           {
-            "big": "Real experiments",
-            "text": "Agent recommendations used in subsequent experimental rounds; further validation is ongoing."
+            "big": "576 / 576",
+            "text": "Well assignments matched the archived layouts when replayed with fixed historical inputs across four rounds of 144 wells each."
           }
         ],
         "technical": [
@@ -265,64 +271,64 @@ window.PORTFOLIO={
             "text": "Geometry localizes the wells before classification. Keeping localization separate from state recognition makes the image-processing chain easier to inspect and the sources of error easier to trace."
           },
           {
-            "title": "What makes the system an agent?",
-            "text": "The implemented LLM planning and tool-calling modules operate on histories and experimental conditions. The workflow links observation, reasoning, a next-round plan, and feedback from execution."
+            "title": "How do the four agents work together?",
+            "text": "In the multi-agent version, Literature retrieves evidence and Modelling screens solvents using existing PFP results. Supervisor checks the evidence, coordinates tasks and compiles the report. Growth plans layouts and processes observations."
           },
           {
-            "title": "What is not claimed here?",
-            "text": "This portfolio does not publish unpublished success-rate comparisons. The current software experience and real experimental use are described separately from quantitative performance claims."
+            "title": "How does the software handle repeated requests?",
+            "text": "It checks the active layout, vial ID and image evidence. Unique job identifiers flag duplicate requests. A request for a previous vial cannot be applied to its replacement."
           }
         ]
       },
       "zh": {
         "meta": "01 / AI FOR SCIENCE · 北大联培",
-        "subtitle": "把单晶生长观测、历史与下一轮实验连接起来。",
-        "summary": "独立设计开发连接孔板图像、实验历史与 LLM 决策的软件系统，生成的建议已用于后续真实实验。",
-        "engineering": "完成图像处理、六类状态识别、瓶级历史管理、带约束的建议生成，并对接团队集成的自动化实验执行环节。",
-        "role": "独立完成系统设计与软件开发",
+        "subtitle": "这一瓶何时收获，下一轮该试哪些配方？",
+        "summary": "我让系统逐瓶追踪晶体生长，根据连续照片判断是否收获，再比较多轮实验中各配方的表现，安排下一轮孔位。团队将软件接入自动化设备，完成了四轮实验。",
+        "engineering": "我把每张整板照片拆成 12 条孔位记录，按瓶号关联图像与设备回执。换瓶后系统重新计时，避免把上一瓶的生长历史带进下一次判断。",
+        "role": "独立设计并开发智能体软件",
         "context": "北大联合培养 · 邹如强老师课题组",
-        "status": "真实实验协作与持续验证",
-        "intro": "单晶生长的决策不只取决于一张图片。历史状态、溶剂配比、瓶盖条件及已生长时间，都影响下一步操作。我开发智能体软件，将这些信息连接到同一个决策流程中。",
-        "overview": "系统融合视觉识别、结构化实验历史与 LLM 推理，并通过团队集成的执行硬件形成实验闭环。我的主要职责是从观测处理到建议校验的智能体软件设计与实现。",
+        "status": "已完成四轮自动化实验",
+        "intro": "同一配方下，两瓶晶体也可能在不同时间成熟。我把逐瓶判断和整轮规划分开处理。前者决定继续观察、收获还是换瓶，后者决定哪些条件值得重复，哪些值得再探索。",
+        "overview": "我开发的系统按瓶号记录图像、配方和操作。视觉模型判断晶体形貌，大模型结合历史照片复核。软件核对瓶号、液体状态和设备条件后发出操作请求。团队负责机械臂与实验设备集成，设备回传执行记录，新照片随即进入下一次判断。",
         "steps": [
           {
-            "title": "观测识别",
-            "head": "定位孔位并识别生长状态",
-            "body": "通过霍夫圆检测与 K-means 网格定位提取孔位图像，使用 EfficientNet-B0 进行六类整孔状态识别。识别结果保留对应孔位与观测时间。",
-            "formula": "孔板图像 → 孔位裁剪 → 状态标签 + 时间戳"
+            "title": "图像识别",
+            "head": "把一张整板照片拆成 12 条记录",
+            "body": "用霍夫圆检测和 K-means 定位瓶口，按 3 行 4 列匹配孔位。检查过曝和模糊后，用 EfficientNet-B0 识别整孔状态，保留原图供复查。",
+            "formula": "整板照片 → 12 个孔位 → 状态与拍摄时间"
           },
           {
-            "title": "历史管理",
-            "head": "跟踪每个物理实验瓶的时间历史",
-            "body": "按批次、孔板、孔位和瓶次关联观测与条件，区分新瓶、沿用旧瓶及人工修正，避免旧实验瓶的生长年龄被错误重置。",
-            "formula": "实验历史 = {瓶标识，观测，实验条件，修正记录}"
+            "title": "逐瓶追踪",
+            "head": "换瓶后，新旧记录如何区分？",
+            "body": "同一孔位会先后放入不同的瓶子。系统按设备回执更新瓶号和培养起点。沿用旧瓶时，即使进入下一轮也保留原有培养时间。",
+            "formula": "板号 + 孔位 + 瓶次 → 单瓶生长时间线"
           },
           {
-            "title": "推理决策",
-            "head": "让建议对应实验条件和历史依据",
-            "body": "向 LLM 提供结构化识别结果、溶剂配比、瓶盖条件和历史观测。通过参数约束与依据校验，检查建议是否符合允许的实验条件及已有记录。",
-            "formula": "当前观测 + 历史 + 参数约束 → 校验后的建议"
+            "title": "收获判断",
+            "head": "看到晶体后，还需要核对什么？",
+            "body": "大模型对照同一瓶的前后帧，分别核对形貌和干湿状态。系统再检查成熟度证据、当前瓶号和设备状态，证据不足时继续观察。",
+            "formula": "连续图像 + 生长日志 → 操作请求 → 设备回执"
           },
           {
-            "title": "闭环迭代",
-            "head": "将下一轮方案接入实验执行",
-            "body": "支持邻近溶剂配比探索与平行瓶验证。实验团队完成执行硬件集成，新观测回流历史记录，供下一轮分析与规划使用。",
-            "formula": "实验方案 → 团队集成的自动执行 → 新观测"
+            "title": "跨轮规划",
+            "head": "怎样分配有限的孔位？",
+            "body": "系统比较同一配方在多瓶和多轮中的表现，考虑优质形貌保持时间和重复性，为复验留出孔位，同时尝试相邻的配比或拧盖条件。",
+            "formula": "历次生长记录 → 配方筛选 → 孔位分配与校验"
           }
         ],
         "contributions": [
-          "独立开发“视觉识别—瓶级历史—LLM 推理—方案校验”软件链路，让每次决策保留对应的观测、条件和历史依据。",
-          "将单次图像分类扩展为连续实验管理：区分新旧瓶、保留生长时间和人工修正，避免不同时间状态混淆。",
-          "通过 LLM 规划和工具调用生成下一轮方案；与团队集成的执行硬件连接，形成观测反馈驱动的全自动实验闭环。"
+          "训练整孔图像分类器，把同一瓶的照片分在同一组，按瓶划分训练集和验证集。",
+          "将识别、时序复核和设备回执串联起来，按瓶追溯每次操作的依据。",
+          "设计跨轮配方筛选和孔位分配程序，兼顾重复验证与新条件探索。"
         ],
         "outcomes": [
           {
-            "big": "六类状态",
-            "text": "基于 EfficientNet-B0 实现整孔生长状态识别。"
+            "big": "11,787",
+            "text": "四轮实验记录的逐孔观测次数。同一瓶在不同时间会留下多条记录。"
           },
           {
-            "big": "真实实验",
-            "text": "建议已用于后续实验轮次，相关分析与进一步验证持续进行。"
+            "big": "576 / 576",
+            "text": "固定历史输入后，重放程序生成的四轮排板结果与归档逐孔一致。每轮 144 个孔位。"
           }
         ],
         "technical": [
@@ -331,12 +337,12 @@ window.PORTFOLIO={
             "text": "先定位孔位，再识别状态，将定位和分类分开，便于检查处理过程与定位误差来源。"
           },
           {
-            "title": "系统的 Agent 部分是什么？",
-            "text": "已实现 LLM 规划与工具调用，利用历史和实验条件生成建议，并通过执行后的观测继续更新分析。"
+            "title": "四个智能体怎样分工？",
+            "text": "在多智能体版本中，文献智能体检索实验依据，建模智能体利用已有的 PFP 计算结果筛选溶剂。主管智能体核对证据、传递任务并汇总记录，生长智能体负责排板和处理观测。"
           },
           {
-            "title": "当前展示哪些成果？",
-            "text": "展示已完成的软件功能和真实实验使用情况；不公开尚未发表的成功率对比，避免将实现进展与性能结论混在一起。"
+            "title": "如何避免重复执行？",
+            "text": "软件先核对当前排板、瓶号和图像证据。对同一操作请求，系统用唯一标识识别重复任务。换瓶后，旧瓶的请求不能再用于新瓶。"
           }
         ]
       }
@@ -352,14 +358,14 @@ window.PORTFOLIO={
       ],
       "en": {
         "meta": "02 / MATERIALS INFORMATICS · JOINT RESEARCH",
-        "subtitle": "From candidate atomic configurations to spectroscopy-informed probabilities.",
-        "summary": "Developed the computational workflow for configuration generation, relaxation, spectroscopy, and posterior analysis across 88 samples and 2,144,454 configuration-probability records.",
-        "engineering": "Integrated LLM planning and tool calls with scientific computation, resumable batch tasks, error checks, and data linkage across configuration, energy, and spectral outputs.",
+        "subtitle": "Which atomic arrangements best explain the measured spectra?",
+        "summary": "I fitted a shared set of weights to spectra from several elements in each sample. Across 88 high-entropy oxide materials, the workflow links 2,120,459 weighted configurations to their structures, relaxed energies and simulated spectra.",
+        "engineering": "I built a resumable pipeline that links MACE and FEFF outputs by sample, configuration and absorption edge. It can identify missing results and rerun individual calculations.",
         "role": "Independent agent & computational workflow development",
         "context": "PKU joint research · Experimental spectroscopy collaboration",
-        "status": "Posterior results compiled; workflow development continues",
-        "intro": "Many atomic arrangements can satisfy a material’s composition. A low computed energy alone does not identify the arrangement present in an experiment. This system links candidate configurations to measured spectra and estimates probabilities under explicit constraints.",
-        "overview": "I developed a workflow spanning configuration generation, MACE relaxation, FEFF spectroscopy, and posterior analysis. It combines computed energies with experimental multi-edge XANES, while preserving the relationship between structures, calculation outputs, and analysis records.",
+        "status": "Configuration weights estimated for 88 materials",
+        "intro": "An absorption spectrum averages signals across a sample. A single composition allows many atomic arrangements. Which mixture of arrangements can explain the spectra of several elements at once?",
+        "overview": "I used XRD to select the structural model and ICP measurements to constrain the atom counts. The agent calculates energies and theoretical spectra for candidate arrangements, then updates their weights against the experimental spectra. This preserves multiple local environments for later performance modeling.",
         "steps": [
           {
             "title": "Generate",
@@ -375,8 +381,8 @@ window.PORTFOLIO={
           },
           {
             "title": "Infer",
-            "head": "Fit spectral evidence while controlling changes to the prior",
-            "body": "In the main batch workflow, nonnegative normalized configuration weights are estimated using spectral error and KL-divergence constraints. Different absorption edges share configuration probabilities.",
+            "head": "Fitting one set of weights across absorption edges",
+            "body": "I initialized the weights using configuration frequencies and relaxed energies. The fit minimizes spectral error while a KL penalty limits departures from those priors. All edges share nonnegative weights that sum to one.",
             "formula": "μ̂ₑ(E) = Σᵢ pᵢ μₑ,ᵢ(E),   pᵢ ≥ 0,   Σᵢ pᵢ = 1"
           },
           {
@@ -387,18 +393,18 @@ window.PORTFOLIO={
           }
         ],
         "contributions": [
-          "Independently connected configuration generation, MACE relaxation, FEFF simulation, and posterior analysis into a traceable, resumable workflow.",
-          "Combined computed energies and measured XANES to compare candidate structures through constrained probability inference, asking which structures the experiment supports rather than only which has lowest energy.",
-          "Developed LLM planning, tool calls, batch scheduling, and recovery to support 88 samples and large-scale posterior-result compilation."
+          "I built the agent that plans and calls tools for structure generation, MACE relaxation, FEFF simulations and posterior inference.",
+          "I aligned the measured spectra and fitted one set of weights across multiple absorption edges.",
+          "I linked structures, energies and spectra by configuration ID to support retries and traceable analysis."
         ],
         "outcomes": [
           {
-            "big": "88 samples",
-            "text": "Sample coverage confirmed for the existing analysis workflow."
+            "big": "88 materials",
+            "text": "Each material has a set of candidate structures. Experimental collaborators supplied composition and spectroscopy data."
           },
           {
-            "big": "2,144,454",
-            "text": "Configuration-probability records compiled across two series; these are not independent experimental samples."
+            "big": "2,120,459",
+            "text": "Weighted configurations across these materials. Each weight describes a configuration’s contribution to the fitted sample spectrum."
           }
         ],
         "technical": [
@@ -411,21 +417,21 @@ window.PORTFOLIO={
             "text": "The workflow uses spectral error constraints and KL regularization, with held-out contiguous energy intervals for evaluation. These checks help assess whether many free weights merely interpolate the fitting windows."
           },
           {
-            "title": "Why preserve cross-stage identifiers?",
-            "text": "A spectrum, energy, or posterior weight is useful only if it can be traced to the corresponding structure and calculation stage. Explicit data linkage also supports restarting failed batches."
+            "title": "How do the structures inform product prediction?",
+            "text": "I used configuration weights and composition to predict performance and assessed adsorption features from PFP. I compared predictions by sample with Faradaic efficiencies calculated from NMR product quantities and charge passed over the same interval."
           }
         ]
       },
       "zh": {
         "meta": "02 / 材料信息学 · 北大联培",
-        "subtitle": "从候选原子构型，到实验谱约束下的概率分析。",
-        "summary": "独立开发构型生成、弛豫、谱学模拟与后验分析流程，覆盖 88 个样品，整理 2,144,454 条构型概率记录。",
-        "engineering": "将 LLM 规划与工具调用接入科学计算，完成批量调度、断点续算、异常检查及构型—能量—谱学结果关联。",
+        "subtitle": "元素组成相同，哪些原子排列更符合实测谱？",
+        "summary": "我用多种元素的实测吸收谱共同估计候选构型的权重，为 88 种高熵氧化物材料整理出 2,120,459 个带权构型。每个构型都能追溯到原子排列、弛豫能量和模拟谱。",
+        "engineering": "我开发了批量计算和断点续算程序，用样品号、构型号与吸收边关联 MACE 和 FEFF 的输出。单个任务失败后，可以定位并补算缺失结果。",
         "role": "独立完成智能体与计算分析流程开发",
         "context": "北大联合培养 · 与实验谱学成员协作",
-        "status": "已整理正式后验结果，计算流程持续完善",
-        "intro": "同一种组成可以对应大量不同的原子排布，单凭低计算能量并不能直接判断实验中存在的结构。系统将候选构型与实测谱联系起来，在明确约束下估计构型概率。",
-        "overview": "我搭建了覆盖构型生成、MACE 结构弛豫、FEFF 谱学模拟和后验分析的流程，将计算能量与多吸收边 XANES 实验谱结合，并保持构型、计算结果与分析记录之间的对应。",
+        "status": "已完成 88 种材料的构型权重分析",
+        "intro": "同步辐射实验测到的是一份样品的平均响应。同样数量的原子可以有许多排列，我想知道哪些排列组合起来，能同时解释多种元素的吸收谱。",
+        "overview": "我利用 XRD 确定结构模型，用 ICP 测得的元素含量约束原子数。系统为不同排列计算能量和理论谱，再用实验谱共同修正权重。这样，同一样品中多种可能的局域环境都能参与后续性能分析。",
         "steps": [
           {
             "title": "生成构型",
@@ -441,8 +447,8 @@ window.PORTFOLIO={
           },
           {
             "title": "后验分析",
-            "head": "以谱学证据约束概率对先验的修正",
-            "body": "在主要批量流程中，结合谱学误差与 KL 散度约束估计非负、归一化的构型权重；不同吸收边共享构型概率。",
+            "head": "让多种元素的谱共同约束一组权重",
+            "body": "先根据构型占比和弛豫能量设置初始权重，再让模拟谱的加权和接近实测谱。用 KL 散度限制权重偏离初值的程度，所有元素共用同一组非负、总和为 1 的权重。",
             "formula": "μ̂ₑ(E) = Σᵢ pᵢ μₑ,ᵢ(E)，pᵢ ≥ 0，Σᵢ pᵢ = 1"
           },
           {
@@ -453,18 +459,18 @@ window.PORTFOLIO={
           }
         ],
         "contributions": [
-          "独立搭建构型生成、MACE 弛豫、FEFF 模拟与后验分析链路，将分散计算连接成可追踪、可恢复的工作流。",
-          "融合计算能量与实验 XANES 谱，通过约束下的概率分析比较候选结构；回答“哪些结构更受实验支持”，而非仅寻找最低能量构型。",
-          "开发 LLM 规划、工具调用、批量调度与异常恢复，支撑 88 个样品及两系列大规模后验结果整理。"
+          "独立开发智能体软件，由大模型规划任务并调用工具，完成构型生成、MACE 弛豫、FEFF 谱学计算和后验分析。",
+          "将多种元素的实测谱对齐，让各吸收边共同约束同一组构型权重。",
+          "用构型编号关联原子排列、能量和谱线，支持失败任务补算和结果复查。"
         ],
         "outcomes": [
           {
-            "big": "88 个样品",
-            "text": "已有分析流程所覆盖的样品规模。"
+            "big": "88 种材料",
+            "text": "每种材料对应一组候选原子排列，元素组成和吸收谱由课题组实验成员提供。"
           },
           {
-            "big": "2,144,454",
-            "text": "两系列累计构型概率记录数；不等同于独立实验样本量。"
+            "big": "2,120,459",
+            "text": "带权构型总数。每个权重反映该构型在相应样品谱拟合中的贡献。"
           }
         ],
         "technical": [
@@ -477,8 +483,8 @@ window.PORTFOLIO={
             "text": "采用谱学误差与 KL 约束，并使用留出的连续能量区间评估，检查大量可调权重是否仅在拟合区间插值。"
           },
           {
-            "title": "为什么重视跨阶段标识？",
-            "text": "每条谱、能量或概率都需要追溯到对应结构与计算阶段。明确关联也使失败任务能够被识别、恢复和复查。"
+            "title": "怎样从结构分析走到产物预测？",
+            "text": "把构型权重与组成信息用于性能预测，并考察 PFP 吸附候选特征的作用。实测法拉第效率由核磁共振定量的产物量和同一时间段的电解电荷计算，再按样品与预测值对照。"
           }
         ]
       }
