@@ -193,21 +193,21 @@ else if(slide===4)content=`<div><div class="eyebrow">05 / ${zh?'建模能力':'M
 else if(slide===5)content=`<div><div class="eyebrow">06 / ${zh?'从实践到研究问题':'FROM IMPLEMENTATION TO RESEARCH'}</div><h1>${zh?'让每次决策，<br>都能追溯到依据。':'Connect each decision<br>to its evidence.'}</h1><ul><li>${zh?'DeepAssemble：状态识别必须结合实验时间与历史。':'DeepAssemble: interpret a state with its experimental age and history.'}</li><li>${zh?'区分模型建议、实际操作和新观测。':'Keep model recommendations, executed actions, and new observations distinct.'}</li><li>${zh?'下一步：围绕导师和团队的问题，研究更可靠的科学智能体。':'Next: develop more reliable scientific agents around the supervisor’s and team’s research questions.'}</li></ul></div><div class="slide-statement">${zh?'观测 → 历史 → 推理<br>约束校验 → 实验反馈':'Observation → History → Reasoning<br>Constraint checks → Experimental feedback'}<small>${zh?'来自 DeepAssemble 开发实践的研究思考':'Research questions emerging from DeepAssemble development'}</small></div>`;
 else content=`<div class="future-copy">
   <div class="eyebrow">07 / ${zh ? "博士研究兴趣" : "FUTURE RESEARCH INTERESTS"}</div>
-  <h1>${zh ? "面向电池材料设计的<br>科研智能体" : "Research agents for<br>battery materials design"}</h1>
-  <p class="future-question">${zh ? "实验次数有限时，怎样结合模拟和表征结果，为下一轮实验选出最值得验证的候选材料？" : "With a limited experimental budget, how can simulation and characterization help select the most informative candidates to test next?"}</p>
+  <h1>${zh ? "面向机器人灵巧操作的<br>视触觉融合与闭环决策" : "Visuotactile fusion for<br>dexterous manipulation"}</h1>
+  <p class="future-question">${zh ? "夹取实验瓶时，指尖挡住了接触面。能否在瓶子明显滑动前识别风险，及时调整握力？" : "When the fingers obscure the contact surface, can a robot adjust its grip before a vial visibly slips?"}</p>
   <ul>
-    <li><strong>DeepAssemble</strong> · ${zh ? "把图像和实验日志接入单晶生长决策，用新观测更新下一轮方案。" : "Used images and lab records to guide crystal-growth decisions and update the next round."}</li>
-    <li><strong>${zh ? "高熵合金智能体" : "High-entropy alloy agent"}</strong> · ${zh ? "串联候选构型生成、结构弛豫和谱学模拟，为候选结构提供证据。" : "Linked structure generation, relaxation, and spectroscopy simulations to assess candidate structures."}</li>
+    <li><strong>DeepAssemble</strong> · ${zh ? "结合连续图像与设备反馈，判断何时收获晶体。" : "Linked image sequences and device feedback to time crystal harvesting."}</li>
+    <li><strong>${zh ? "P2D-Former" : "P2D-Former"}</strong> · ${zh ? "从多变量历史和外部条件中预测状态变化。" : "Forecast changes from multivariate histories and external signals."}</li>
   </ul>
 </div>
 <div class="future-plan">
-  <div class="future-plan-heading">${zh ? "拟议切入点 · 电极界面稳定性" : "PROPOSED STARTING POINT · ELECTRODE INTERFACE STABILITY"}</div>
-  <div class="future-stage"><span>01</span><div><h2>${zh ? "筛选可验证的候选" : "Screen testable candidates"}</h2><p>${zh ? "整理成分、工艺、模拟和表征数据。在可制备范围内，预测候选的界面稳定性与不确定性。" : "Combine composition, process, simulation, and characterization data to predict interface stability and uncertainty for feasible candidates."}</p></div></div>
+  <div class="future-plan-heading">${zh ? "拟研究任务 · 遮挡下的实验瓶抓取" : "PROPOSED TASK · GRASPING A VIAL UNDER OCCLUSION"}</div>
+  <div class="future-stage"><span>01</span><div><h2>${zh ? "对齐视觉与触觉" : "Align vision and touch"}</h2><p>${zh ? "同步瓶身位姿、指尖压力与关节状态，用交叉注意力融合接触前后的信息。" : "Align vial pose, fingertip pressure and joint state in time. Fuse signals across contact using cross-attention."}</p></div></div>
   <div class="future-connector" aria-hidden="true">↓</div>
-  <div class="future-stage"><span>02</span><div><h2>${zh ? "用实验反馈更新模型" : "Update from experimental feedback"}</h2><p>${zh ? "由智能体调用计算工具并记录推荐依据。将新实验结果用于更新预测，探索能预判材料状态变化的世界模型。" : "Have the agent call simulation tools and log its evidence. Update predictions with new experiments and explore a world model for material state changes."}</p></div></div>
+  <div class="future-stage"><span>02</span><div><h2>${zh ? "预判滑移，调整握力" : "Anticipate slip and adapt"}</h2><p>${zh ? "根据近期变化预测滑移风险，限幅调整握力。若仍不稳定，则重新抓取。" : "Predict slip risk from recent changes. Adjust force within limits and regrasp if instability persists."}</p></div></div>
   <div class="future-connector" aria-hidden="true">↓</div>
-  <div class="future-stage"><span>03</span><div><h2>${zh ? "检验能否节省实验" : "Measure experimental savings"}</h2><p>${zh ? "在相同预算下，与随机和基于初始数据的一次性筛选对比，比较达标候选数量与首次达标所需实验次数。" : "At equal budgets, compare with random and one-shot screening by counting candidates that meet the target and trials to the first hit."}</p></div></div>
-  <a class="future-source" href="https://doi.org/10.1002/anie.202508454" target="_blank" rel="noopener noreferrer">${zh ? "研究参考 · 彭超等，黑磷界面稳定性 · Angew. Chem. Int. Ed. 2025 ↗" : "Reference · Peng et al., black phosphorus interface stability · Angew. Chem. Int. Ed. 2025 ↗"}</a>
+  <div class="future-stage"><span>03</span><div><h2>${zh ? "在新物体上检验" : "Test on unseen objects"}</h2><p>${zh ? "留出不同材质和形状的瓶子，对比仅视觉、仅触觉与融合模型的预警提前量、掉落率和峰值握力。" : "Compare vision, touch and fusion on unseen shapes and materials. Measure warning time, drops and peak grip force."}</p></div></div>
+  <a class="future-source" href="https://doi.org/10.1007/s11263-025-02469-5" target="_blank" rel="noopener noreferrer">${zh ? "时序视觉参考 · TR4TR，IJCV 2025 ↗" : "Temporal vision · TR4TR, IJCV 2025 ↗"}</a>
 </div>`;
 return `<main id="main" class="wrap interview-main"><div class="interview-top"><span>${t().slideLabel} / 2027</span><div class="interview-bar"><button data-fullscreen>${t().fullscreen} ⛶</button><a href="${href()}">${t().exit} ↗</a></div></div><div class="slide${slide===6?' slide-future':''}">${content}</div><div class="slide-bottom"><div class="slide-dots" role="group" aria-label="${zh?'选择页面':'Choose slide'}">${Array.from({length:slideCount},(_,j)=>j).map(j=>`<button data-slide="${j}" class="${j===slide?'active':''}" aria-label="${zh?'第':'Slide '}${j+1}${zh?'页':''}" aria-pressed="${j===slide}"></button>`).join('')}</div><div class="slide-controls"><button data-prev ${slide===0?'disabled':''}>←</button><span>${String(slide+1).padStart(2,'0')} / ${String(slideCount).padStart(2,'0')}</span><button data-next ${slide===slideCount-1?'disabled':''}>→</button></div></div><p class="note">${t().slideHint}</p></main>`}
 function render(){document.documentElement.lang=lang;

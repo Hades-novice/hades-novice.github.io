@@ -186,11 +186,11 @@ window.PORTFOLIO={
     {
       "en": {
         "title": "Scientific agents & visual perception",
-        "text": "LLM tool calling, structured outputs, EfficientNet-B0, image preprocessing, experiment-history tracking."
+        "text": "LLM tool calling, structured outputs, DINOv2-small + RBF SVM, image preprocessing, experiment-history tracking."
       },
       "zh": {
         "title": "科研智能体与视觉感知",
-        "text": "LLM 工具调用、结构化输出、EfficientNet-B0、图像预处理与实验历史追踪。"
+        "text": "LLM 工具调用、结构化输出、DINOv2-small + RBF SVM、图像预处理与实验历史追踪。"
       }
     },
     {
@@ -223,25 +223,25 @@ window.PORTFOLIO={
         "context": "PKU joint research · Ruqiang Zou’s group",
         "status": "Four automated rounds completed",
         "intro": "Two vials prepared with the same recipe can mature at different times. My software decides when to keep observing, harvest or replace each vial. Across rounds, it decides which recipes to repeat and which conditions to explore.",
-        "overview": "I linked photographs, recipes and equipment logs by vial. A vision model classifies morphology, and a multimodal language model reviews the image sequence. The software checks vial identity, liquid state and equipment readiness before requesting an action. My teammates integrated the robotic equipment. Its execution records inform the next decision.",
+        "overview": "Literature and modeling agents shortlist conditions. A supervisor checks their evidence, and the growth agent tracks each vial. My software turns visual evidence into checked requests. Hardware integrated by my teammates reports what actually happened.",
         "steps": [
           {
-            "title": "Imaging",
-            "head": "Reading 12 wells from one photograph",
-            "body": "I used Hough circle detection and K-means to map vial openings to a 3 × 4 grid. After exposure and blur checks, EfficientNet-B0 classifies each well. The original image remains available for review.",
-            "formula": "Plate image → 12 wells → time-stamped observations"
+            "title": "Localization",
+            "head": "Which vial is in each crop?",
+            "body": "Hough circles and K-means locate a 3 × 4 grid. Check exposure and blur, then track each vial until the device confirms replacement.",
+            "formula": "Plate image → well crops → vial histories"
           },
           {
-            "title": "Tracking",
-            "head": "Keeping the right history for each vial",
-            "body": "A well can hold several vials in succession. A confirmed replacement starts a new clock. A vial carried into a later round keeps its original start time.",
-            "formula": "Plate + well + vial ID → individual growth history"
+            "title": "Temporal vision",
+            "head": "What changed since the first frame?",
+            "body": "DINOv2-small encodes each frame in 1,152 dimensions. Combine current features, differences from the first and selected earlier frames, and 24 motion features.",
+            "formula": "4,632 features → RBF SVM → maturity score"
           },
           {
-            "title": "Harvest",
-            "head": "Checking the evidence before harvest",
-            "body": "A multimodal model reviews successive images for morphology and drying. The software checks maturity evidence, vial identity and station status before requesting an action. If the evidence is inconclusive, observation continues.",
-            "formula": "Image sequence + log → action request → execution record"
+            "title": "Action checks",
+            "head": "When can a vial be harvested?",
+            "body": "Check moisture independently, then verify vial identity and device state. Keep observing if evidence is weak. Confirm execution from the device receipt.",
+            "formula": "Maturity + checks → request → receipt"
           },
           {
             "title": "Planning",
@@ -251,7 +251,7 @@ window.PORTFOLIO={
           }
         ],
         "contributions": [
-          "I trained a whole-well classifier and kept images of each vial together when splitting the training and validation sets.",
+          "Combined DINOv2 features, temporal differences and motion cues in an SVM to assess maturity.",
           "I linked visual evidence, time-series review and equipment logs so each action can be traced to the observations behind it.",
           "I wrote the planner that allocates wells to both replication and exploration across rounds."
         ],
@@ -261,14 +261,14 @@ window.PORTFOLIO={
             "text": "Individual well observations over four rounds. Each vial could be observed at multiple time points."
           },
           {
-            "big": "576 / 576",
-            "text": "Well assignments matched the archived layouts when replayed with fixed historical inputs across four rounds of 144 wells each."
+            "big": "4 × 144",
+            "text": "Wells per round across four rounds. Replayed layouts were checked against archived assignments."
           }
         ],
         "technical": [
           {
-            "title": "Why combine geometry and a learned classifier?",
-            "text": "Geometry localizes the wells before classification. Keeping localization separate from state recognition makes the image-processing chain easier to inspect and the sources of error easier to trace."
+            "title": "What do DINOv2 and the SVM do?",
+            "text": "EfficientNet-B0 classified individual frames in the earlier pipeline. The current self-supervised DINOv2 encoder supplies a global token and patch statistics. The support vector machine learns a boundary and returns a signed score, not a probability."
           },
           {
             "title": "How do the four agents work together?",
@@ -289,25 +289,25 @@ window.PORTFOLIO={
         "context": "北大联合培养 · 邹如强老师课题组",
         "status": "已完成四轮自动化实验",
         "intro": "同一配方下，两瓶晶体也可能在不同时间成熟。我把逐瓶判断和整轮规划分开处理。前者决定继续观察、收获还是换瓶，后者决定哪些条件值得重复，哪些值得再探索。",
-        "overview": "我开发的系统按瓶号记录图像、配方和操作。视觉模型判断晶体形貌，大模型结合历史照片复核。软件核对瓶号、液体状态和设备条件后发出操作请求。团队负责机械臂与实验设备集成，设备回传执行记录，新照片随即进入下一次判断。",
+        "overview": "文献与建模智能体筛选实验条件，主管智能体核对依据，生长智能体逐瓶追踪。我的软件把视觉判断转成可校验的操作请求，团队集成的设备回传执行记录，供下一次判断使用。",
         "steps": [
           {
-            "title": "图像识别",
-            "head": "把一张整板照片拆成 12 条记录",
-            "body": "用霍夫圆检测和 K-means 定位瓶口，按 3 行 4 列匹配孔位。检查过曝和模糊后，用 EfficientNet-B0 识别整孔状态，保留原图供复查。",
-            "formula": "整板照片 → 12 个孔位 → 状态与拍摄时间"
+            "title": "孔位定位",
+            "head": "一张照片对应哪几瓶？",
+            "body": "用霍夫圆和 K-means 定位 3 × 4 个瓶口，检查曝光与清晰度。设备确认换瓶后，从新瓶的第一帧开始记录。",
+            "formula": "整板图像 → 单孔裁剪 → 逐瓶序列"
           },
           {
-            "title": "逐瓶追踪",
-            "head": "换瓶后，新旧记录如何区分？",
-            "body": "同一孔位会先后放入不同的瓶子。系统按设备回执更新瓶号和培养起点。沿用旧瓶时，即使进入下一轮也保留原有培养时间。",
-            "formula": "板号 + 孔位 + 瓶次 → 单瓶生长时间线"
+            "title": "时序识别",
+            "head": "晶体与早期相比有何变化？",
+            "body": "DINOv2-small 将每帧转成 1,152 维特征。拼接当前特征、相对首帧及历史帧的差分和 24 维运动特征，交给径向基核支持向量机判断成熟度。",
+            "formula": "4,632 维时序向量 → RBF SVM → 成熟度分数"
           },
           {
-            "title": "收获判断",
-            "head": "看到晶体后，还需要核对什么？",
-            "body": "大模型对照同一瓶的前后帧，分别核对形貌和干湿状态。系统再检查成熟度证据、当前瓶号和设备状态，证据不足时继续观察。",
-            "formula": "连续图像 + 生长日志 → 操作请求 → 设备回执"
+            "title": "操作校验",
+            "head": "何时可以收获？",
+            "body": "系统单独检查干湿状态，核对瓶号与设备状态。证据不足时继续观察，发出请求后以设备回执确认执行。",
+            "formula": "成熟度 + 独立检查 → 请求 → 回执"
           },
           {
             "title": "跨轮规划",
@@ -317,7 +317,7 @@ window.PORTFOLIO={
           }
         ],
         "contributions": [
-          "训练整孔图像分类器，把同一瓶的照片分在同一组，按瓶划分训练集和验证集。",
+          "用 DINOv2 提取逐帧特征，结合时间差分与运动信息，用 SVM 判断成熟度。",
           "将识别、时序复核和设备回执串联起来，按瓶追溯每次操作的依据。",
           "设计跨轮配方筛选和孔位分配程序，兼顾重复验证与新条件探索。"
         ],
@@ -327,14 +327,14 @@ window.PORTFOLIO={
             "text": "四轮实验记录的逐孔观测次数。同一瓶在不同时间会留下多条记录。"
           },
           {
-            "big": "576 / 576",
-            "text": "固定历史输入后，重放程序生成的四轮排板结果与归档逐孔一致。每轮 144 个孔位。"
+            "big": "4 × 144",
+            "text": "每轮 144 个孔位。以归档输入重放四轮排板，逐孔核对记录。"
           }
         ],
         "technical": [
           {
-            "title": "为什么结合传统几何方法与深度视觉？",
-            "text": "先定位孔位，再识别状态，将定位和分类分开，便于检查处理过程与定位误差来源。"
+            "title": "DINOv2 和 SVM 各做什么？",
+            "text": "早期用 EfficientNet-B0 对单帧分类。现在用自监督视觉模型 DINOv2 提取全局特征和图块统计量。SVM 学习分类边界，分数表示相对边界的位置，不能直接当作概率。"
           },
           {
             "title": "四个智能体怎样分工？",
