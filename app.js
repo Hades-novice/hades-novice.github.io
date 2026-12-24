@@ -70,26 +70,47 @@ function deepAssembleDemo(){
     <p class="note">${zh?'我独立开发智能体与决策工作流，实验设备集成由团队同学完成。':'I independently developed the agent and decision workflow. Teammates integrated the experimental hardware.'}</p>
   </section>`;
 }
+function labStory(heo,zh){
+ const rows=heo?(zh?[
+ ['构型','相同组成能对应多少种排列？','XRD 限定晶相，ICP 和 XPS 分别约束整体与表面组成。改变原子的近邻排布，保留不同局域环境。','实验约束','候选原子构型'],
+ ['弛豫','先给每种构型一个起点','用 MACE 弛豫候选构型。结合构型出现频次与弛豫能量，得到后续拟合的先验权重。','候选构型','弛豫结构与先验权重'],
+ ['谱学','哪些构型能解释实测谱？','汇总等价吸收位点，用 FEFF 计算不同元素的模拟谱。逐个吸收边对齐实测 XANES，再用同一组权重合成各元素的谱。','局域原子环境','多吸收边模拟谱'],
+ ['后验','怎样检查权重是否可靠？','拟合时要求权重非负、总和为一，用 KL 散度约束它们偏离先验的幅度。留出连续能量区间，检查重建谱的误差。','实测谱与模拟谱','用于性能建模的构型分布']
+ ]:[
+ ['Structures','One composition, many arrangements','XRD constrains the phase. ICP and XPS constrain bulk and surface composition. Vary neighboring atoms to sample distinct local environments.','Experimental constraints','Candidate structures'],
+ ['Relaxation','Assign starting weights','Relax candidates with MACE. Combine their sampling frequencies and relaxed energies to assign prior weights.','Candidates','Relaxed structures and priors'],
+ ['Spectra','Which structures explain the spectra?','Pool equivalent absorber sites and simulate spectra with FEFF. Align each edge to measured XANES and reconstruct every edge with shared weights.','Local environments','Multi-edge spectra'],
+ ['Posterior','How well do the weights transfer?','Fit nonnegative weights that sum to one. A KL penalty limits drift from the prior. Check reconstruction error over withheld energy intervals.','Simulated and measured spectra','Distribution for FE modeling']
+ ]):(zh?[
+ ['文献','哪些实验条件有文献依据？','文献智能体检索相近的单晶生长方法，整理溶剂选择、操作条件与对应出处，交给后续模块核对。','目标材料与文献','有出处的候选条件'],
+ ['建模','哪些溶剂值得先试？','建模智能体读取已有的 PFP 计算结果，将候选溶剂与计算证据对应起来，给出建议顺序。','候选条件与已有计算','溶剂排序与依据'],
+ ['主管','怎样把建议交给实验系统？','主管智能体核对文献与计算依据，把可执行条件交给生长智能体。每轮结束后汇总操作记录，供下一轮复验或探索。','候选排序与证据','实验任务与反馈记录'],
+ ['生长','同一块板上，每瓶都要单独判断','生长智能体分配孔位，结合 DINOv2 与 SVM 追踪成熟度。点击示意孔位，查看观察、请求与设备回执的区别。','排板与连续图像','逐瓶记录与下一轮计划']
+ ]:[
+ ['Literature','Which conditions have precedent?','The literature agent retrieves related growth methods and links proposed solvents and operating conditions to their sources.','Target material and papers','Sourced conditions'],
+ ['Modeling','Which solvents should we try first?','The modeling agent matches solvent candidates to existing PFP calculations and ranks them with supporting evidence.','Candidates and existing calculations','Solvent ranking'],
+ ['Supervisor','How does a proposal reach the lab?','The supervisor checks references and calculations, hands feasible tasks to the growth agent, and collects feedback for replication or exploration.','Ranking and evidence','Tasks and feedback'],
+ ['Growth','Each vial has its own history','The growth agent assigns wells and tracks maturity with DINOv2 and an SVM. Select a well to inspect an observation, request or device receipt.','Plate and image sequences','Vial histories and next plan']
+ ]);
+ const entries=zh?[
+ ['文献检索','生长方法','条件与出处'],['候选溶剂','PFP 结果匹配','建议顺序'],['证据核对','任务下发','回执汇总 ↺']
+ ]:[['Search papers','Extract methods','Link to sources'],['List solvents','Match PFP results','Rank candidates'],['Check evidence','Assign tasks','Collect receipts ↺']];
+ const wells=zh?['继续观察 · 生长变化不足，保留历史。','请求已发出 · 等待设备确认收获。','已确认换瓶 · 新瓶独立计时。']:['Observe · Keep tracking the same vial.','Requested · Await harvest confirmation.','Replaced · Start a fresh vial history.'];
+ const plate=`<div class="lab-plate"><small>${zh?'模拟孔板 · 点击任一孔位':'Illustrative plate · Select a well'}</small><div>${[0,1,0,2,0,2,1,0,1,0,2,1].map((n,k)=>`<button type="button" data-well="${wells[n]}" aria-pressed="${k===0}" aria-label="${zh?'示意孔位':'Example well'} ${k+1}">${['◷','↗','✓'][n]}</button>`).join('')}</div><output>${wells[0]}</output></div>`;
+ return `<div class="workflow-gallery lab-story">
+ <div class="lab-tabs">${rows.map(([name],i)=>`<button type="button" class="lab-step" aria-pressed="${i===0}" aria-controls="workflow-track">0${i+1} · ${name}</button>`).join('')}</div>
+ <div class="workflow-track" id="workflow-track" tabindex="0" aria-label="${zh?'滑动查看流程':'Swipe through the workflow'}">${rows.map(([name,title,desc,input,out],i)=>`<figure inert class="lab-scene"><div><small>${heo?(zh?'构型推断案例':'Structure inference'):(zh?'四智能体 · 脱敏演示':'Four agents · Illustrative demo')}</small><h3>${title}</h3><p>${desc}</p><b>${input} → ${out}</b></div>${heo?`<canvas width="384" height="192" data-heo-art="${['composition','structures','spectra','probability'][i]}" aria-hidden="true"></canvas>`:i===3?plate:`<div class="lab-chain">${entries[i].map(e=>`<span>${e}</span>`).join('')}</div>`}</figure>`).join('')}</div>
+ <div class="workflow-controls"><button type="button" data-workflow-prev aria-label="${zh?'上一步':'Previous'}" disabled>‹</button><span data-workflow-index aria-live="polite">1 / 4</span><button type="button" data-workflow-next aria-label="${zh?'下一步':'Next'}">›</button></div></div>`;
+}
 function deepAssembleOverview(){
   const zh=lang==='zh';
-  const slides=[
-    ['deepassemble-workflow-overview.jpg',2399,1350,'闭环总览','Workflow overview','从图像采集、识别与复核，到实验规划和执行回执。','Follow images from capture and review through experiment planning and execution feedback.'],
-    ['deepassemble-workflow-algorithms.jpg',1350,759,'算法如何做决策','How the agent makes decisions','视觉模型先识别晶体状态，时序复核补充证据，再由规则判断是否建议收获或换瓶。','Vision estimates crystal state, review adds evidence from earlier observations, and rules guide harvest or replacement recommendations.'],
-    ['deepassemble-workflow-evidence.jpg',1350,760,'数据、判断与执行','Data, decisions, and execution','用轮次、孔位和瓶次关联记录，分别保留模型判断、人工复核与执行回执。','Link records by round, well, and vial version, preserving model judgments, human reviews, and execution receipts separately.'],
-    ['deepassemble-workflow-dashboard.jpg',1350,760,'孔板状态总览','Plate dashboard','在 12 块孔板、144 个孔位中筛查状态，再进入单孔查看图像与历史。','Scan 144 wells across 12 plates, then open an individual well to inspect its images and history.'],
-    ['deepassemble-workflow-vial.jpg',1350,760,'单瓶时序复核','Reviewing one vial over time','按时间对比同一瓶的照片，复核首次析出候选和后续状态，收获以执行回执为准。','Compare photos of the same vial over time, review the first precipitation candidate and later states, and use the receipt to confirm harvest.'],
-    ['deepassemble-workflow-planning.jpg',1350,760,'下一轮实验规划','Planning the next round','把实验约束转换成孔位排布，分配复验、探索和保留旧瓶，再锁定导出。','Turn experimental constraints into a plate layout for repeat trials, exploration, and retained vials, then lock and export it.']
-  ];
   return `<section class="workflow-overview" id="workflow" aria-labelledby="workflow-title">
     <details class="workflow-disclosure">
       <summary>
-        <h2 id="workflow-title">${zh?'单晶生长与优化闭环':'Crystal growth and optimization'}</h2>
+        <h2 id="workflow-title">${zh?'四智能体协作与单晶生长':'Four agents for crystal growth'}</h2>
         <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View details'}</span><span class="workflow-hide">${zh?'收起详情':'Hide details'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
       </summary>
-      <div class="workflow-gallery">
-        <div class="workflow-track" id="workflow-track" tabindex="0" aria-label="${zh?'实验流程图集，可左右滑动':'Workflow gallery, scroll horizontally'}">${slides.map(([file,w,h,cn,en,descCn,descEn])=>`<figure><a href="assets/${file}" target="_blank" rel="noopener noreferrer" aria-label="${zh?'查看大图：'+cn:'Open full-size image: '+en}"><img src="assets/${file}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${zh?cn:en}"></a><figcaption><strong>${zh?cn:en}</strong><span>${zh?descCn:descEn}</span></figcaption></figure>`).join('')}</div>
-        <div class="workflow-controls"><button type="button" data-workflow-prev aria-controls="workflow-track" aria-label="${zh?'上一张':'Previous slide'}" disabled>‹</button><span data-workflow-index aria-live="polite">1 / ${slides.length}</span><button type="button" data-workflow-next aria-controls="workflow-track" aria-label="${zh?'下一张':'Next slide'}">›</button></div>
-      </div>
+      ${labStory(false,zh)}
     </details>
   </section>`;
 }
@@ -161,6 +182,7 @@ function heoWorkflow(){
         <figcaption><span>${zh?'图 1':'Figure 1'}</span><h3>${zh?'从原子构型到概率分布':'From atomic configurations to a probability distribution'}</h3></figcaption>
         <ol class="heo-flow-steps">${stages.map(stage=>`<li>${heoStage(stage)}</li>`).join('')}</ol>
       </figure>
+      ${labStory(true,zh)}
       ${heoPerformanceFigure(zh)}
     </details>
   </section>`;
@@ -174,10 +196,22 @@ function bindWorkflowGallery(){
   const counter=document.querySelector('[data-workflow-index]');
   const current=()=>Math.min(total-1,Math.max(0,Math.round(track.scrollLeft/(track.clientWidth||1))));
   const go=direction=>track.scrollTo({left:Math.min(total-1,Math.max(0,current()+direction))*track.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  const tabs=[...document.querySelectorAll('.lab-step')];
+  const select=index=>tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-pressed',String(i===index));
+    track.children[i].inert=i!==index;
+  });
+  select(0);
+  tabs.forEach((tab,i)=>tab.onclick=()=>go(i-current()));
+  track.querySelectorAll('[data-well]').forEach(button=>button.onclick=()=>{
+    track.querySelectorAll('[data-well]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+    track.querySelector('output').textContent=button.dataset.well;
+  });
   previous.onclick=()=>go(-1);
   next.onclick=()=>go(1);
   track.addEventListener('scroll',()=>{
     const index=current();
+    select(index);
     counter.textContent=(index+1)+' / '+total;
     previous.disabled=index===0;
     next.disabled=index===total-1;

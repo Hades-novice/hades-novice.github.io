@@ -376,7 +376,7 @@ window.PORTFOLIO={
           {
             "title": "Calculate",
             "head": "Integrate relaxation and spectral simulation",
-            "body": "MACE provides relaxed structures and computed energies; FEFF provides simulated absorption spectra. Batch scheduling, restart support, and exception checks help manage the computations across stages.",
+            "body": "Relax candidates with MACE and record energies. Use FEFF to simulate spectra across absorption edges and pool equivalent absorber sites. Jobs run in batches and can resume individually.",
             "formula": "configuration → MACE relaxation → FEFF spectrum"
           },
           {
@@ -442,7 +442,7 @@ window.PORTFOLIO={
           {
             "title": "计算模拟",
             "head": "衔接结构弛豫与谱学模拟",
-            "body": "MACE 输出弛豫结构与计算能量，FEFF 输出模拟吸收谱。通过批量调度、断点续算和异常检查管理跨阶段计算。",
+            "body": "用 MACE 弛豫候选构型并记录能量，合并等价吸收位点的贡献，用 FEFF 计算多吸收边模拟谱。分批调度计算，失败任务可单独续算。",
             "formula": "候选构型 → MACE 弛豫 → FEFF 模拟谱"
           },
           {

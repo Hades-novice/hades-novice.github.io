@@ -147,3 +147,24 @@ html[lang=en] .hero h1 em{font:400 .54em/1.25 var(--sans);letter-spacing:.04em}
  .project-copy .subtitle{font-size:15px}
  .film span{bottom:9px;left:9px;font-size:11px}
 }
+
+.lab-story{container-type:inline-size;color:#253f35}
+.lab-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f0f4ef;border-radius:12px;margin:12px;padding:4px}
+.lab-step,.lab-plate button{font:inherit;cursor:pointer;border:0;background:transparent;color:#436152;border-radius:9px;font-size:.87rem;min-height:40px}
+.lab-step[aria-pressed=true]{background:white;box-shadow:0 1px 5px #13291714;color:#153a2a;font-weight:600}
+.lab-step:hover,.lab-plate button:hover{background:#dce9de}
+.lab-scene{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;align-items:center;padding:1.2rem 5%;box-sizing:border-box}
+.lab-scene small{font-size:.8rem;color:#506557}
+.detail-body .lab-scene h3{font-size:clamp(1.15rem,2.3cqw,1.5rem);margin:.5rem 0;line-height:1.35}
+.detail-body .lab-scene p{font-size:.96rem;line-height:1.65;margin:.6rem 0 1rem}
+.lab-scene b,.lab-plate output{font-size:.84rem;color:#205d4a;line-height:1.5}
+.lab-scene canvas{width:100%;height:auto}
+.lab-chain,.lab-plate{text-align:center;border-radius:16px;background:#f2f6f1;padding:1rem;display:grid;gap:.45rem}
+.lab-chain span{display:block;border-radius:10px;background:white;border:1px solid #dae6dc;padding:.45rem;position:relative;font-size:.94rem}
+.lab-chain span+span{margin-top:1rem}
+.lab-chain span+span:before{content:'↓';position:absolute;top:-1.5rem;left:48%;line-height:1.4rem}
+.lab-plate>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.lab-plate button{background:#fff;font-size:1.15rem}
+.lab-plate button[aria-pressed=true]{background:#254b40;color:white}
+.lab-plate output{min-height:3em}
+@container(max-width:620px){.lab-scene{grid-template-columns:1fr;align-content:start;gap:.9rem;padding:.7rem 1rem}.lab-step{font-size:.76rem;padding:3px}.lab-tabs{margin:7px;grid-template-columns:repeat(2,1fr)}.lab-scene canvas{max-width:290px;justify-self:center}}
