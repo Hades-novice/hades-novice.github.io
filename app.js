@@ -89,6 +89,7 @@ function researchDeck(c){
           <button type="button" class="deck-expand"></button>
         </div>
         <div class="deck-caption" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+        <div class="source-inline" hidden></div>
       </div>
     </div>
     <dialog class="deck-reader" aria-label="${c.deckTitle}"></dialog>
@@ -108,13 +109,22 @@ function bindWorkflowGallery(){
     const cur=pages[n];
     [n,n+1,n-1].forEach(i=>{
       const img=images[i];
-      if(img && !img.hasAttribute('src')) img.src='assets/research/'+img.dataset.file;
+      if(img && !img.hasAttribute('src')) img.src='assets/research/'+img.dataset.file+'?v=pku-orig-45d';
     });
     images.forEach((img,i)=>img.parentElement.setAttribute('aria-hidden',String(i!==n)));
     prev.disabled=n===0;next.disabled=n===last;
     get('.deck-index').textContent=(n+1)+' / '+pages.length;
     get('.deck-caption strong').textContent=cur.title;
     get('.deck-caption span').textContent=cur.caption;
+    const inline=get('.source-inline');
+    if(inline.dataset.current!==String(n)){
+      const item=cur.show && text(project).technical.find(o=>o.snippet===cur.show);
+      inline.dataset.current=String(n);
+      inline.hidden=!item;
+      inline.innerHTML=item?`<details ${item.snippet==='rsi'?'open':''}>
+        <summary>${zh?'项目源码':'Source excerpt'} · ${item.source.split(' · ').pop()}</summary>
+        <p>${item.text}</p>${projectCode(item)}<p>${item.note}</p></details>`:'';
+    }
     label();
   }
   function go(n,animate=false){
@@ -164,7 +174,7 @@ function bindWorkflowGallery(){
   rail.addEventListener('pointerdown',e=>{moving=false;press=[e.clientX,e.clientY]},{passive:true});
   rail.onclick=e=>{if(press&&Math.hypot(press[0]-e.clientX,press[1]-e.clientY)<6)expand()};
   deck.addEventListener('keydown',e=>{
-    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('.source-inline'))return;
     const n={ArrowRight:deckState.index+1,ArrowLeft:deckState.index-1,Home:0,End:last}[e.key];
     if(n!==undefined){e.preventDefault();go(n,true)}
     if(e.target===rail && ['Enter',' '].includes(e.key)){e.preventDefault();expand()}
@@ -177,8 +187,16 @@ function bindWorkflowGallery(){
       requestAnimationFrame(()=>{const fresh=document.querySelector('.workflow-disclosure');if(fresh)scrollBy({top:fresh.getBoundingClientRect().top-before,behavior:'instant'})});
   },{once:true});
 }
+function projectCode(o){
+  const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const code=escape(o.code).split('\n').map(line=>'<span class="py-line">'+line.replace(/(#[^\n]*|'[^'\n]*'|"[^"\n]*"|\b(?:def|if|return|else|in|or|and|not|for|is|raise|None|True|False)\b)/g,m=>{
+    const name=m.startsWith('#')?'remark':/^['"]/.test(m)?'literal':'keyword';
+    return `<span class="py-${name}">${m}</span>`;
+  })+'</span>').join('\n');
+  return `<div class="outline-code"><span>Python · ${escape(o.source)}</span><pre tabindex="0" dir="ltr"><code>${code}</code></pre></div>`;
+}
 function technicalDetail(o,j){
-  const code=o.code?`<div class="outline-code"><span>${lang==='zh'?'算法示意 · 伪代码':'Illustrative pseudocode'}</span><pre tabindex="0"><code>${o.code.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</code></pre></div><p>${o.note}</p>`:'';
+  const code=o.code?projectCode(o)+'<p>'+o.note+'</p>':'';
   return `<details class="accordion" ${j===0?'open':''}><summary>${o.title}</summary><p>${o.text}</p>${code}</details>`;
 }
 

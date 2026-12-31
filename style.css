@@ -27,12 +27,12 @@
 .advisor-link{text-decoration:underline;text-underline-offset:.19em}
 
 .detail-body .workflow-overview{margin:0 0 clamp(1.65rem,3vw,2.6rem);padding:0 0 .85rem;border-bottom:1px solid #dadeD6;scroll-margin-top:6rem}
-.workflow-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:.7rem;cursor:pointer;list-style:none;min-height:44px}
-.workflow-disclosure summary::-webkit-details-marker{display:none}
-.workflow-disclosure summary h2{margin:0;font-size:clamp(1.04rem,2vw,1.4rem);line-height:1.2}
-.workflow-disclosure summary:focus-visible,.workflow-track:focus-visible{outline:2px solid #405a4b;outline-offset:4px;border-radius:8px}
+.workflow-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:.7rem;cursor:pointer;list-style:none;min-height:44px}
+.workflow-disclosure>summary::-webkit-details-marker{display:none}
+.workflow-disclosure>summary h2{margin:0;font-size:clamp(1.04rem,2vw,1.4rem);line-height:1.2}
+.workflow-disclosure>summary:focus-visible,.workflow-track:focus-visible{outline:2px solid #405a4b;outline-offset:4px;border-radius:8px}
 .workflow-toggle{display:inline-flex;align-items:center;gap:.35rem;flex:none;padding:.36rem .72rem;background:#e8ece5;border-radius:999px;color:#263e32;font-size:.84rem;font-weight:600}
-.workflow-disclosure summary:hover .workflow-toggle{background:#dce4d9}
+.workflow-disclosure>summary:hover .workflow-toggle{background:#dce4d9}
 .workflow-chevron{display:inline-block;line-height:1}
 .workflow-hide,.workflow-disclosure[open] .workflow-show{display:none}
 .workflow-disclosure[open] .workflow-hide{display:inline}
@@ -208,7 +208,7 @@ html[lang=en] .hero h1 em{font:400 .54em/1.25 var(--sans);letter-spacing:.04em}
  .deck-caption{padding:0 13px 13px}
  .deck-reader .deck-caption{display:block;color:#dae4e1;max-height:29dvh;overflow:auto;padding:15px 20px}
  .deck-reader .deck-caption strong{color:white}
- .workflow-disclosure summary h2{font-size:16px}
+ .workflow-disclosure>summary h2{font-size:16px}
  .workflow-toggle{font-size:12px;padding:.35rem .55rem}
  .outline-code{padding:11px 12px}
  .outline-code pre{font-size:12px}
@@ -221,3 +221,18 @@ html[lang=en] .hero h1 em{font:400 .54em/1.25 var(--sans);letter-spacing:.04em}
 @media print{.deck-controls,.deck-reader{display:none}.deck-viewport{overflow:hidden}}
 
 @media(max-width:375px){.outline-code pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}}
+
+.source-inline{padding:0 18px 15px;color:#3c5951;font-size:15px;line-height:1.65}
+.source-inline[hidden],.deck-reader .source-inline{display:none}
+.source-inline details{border-top:1px solid #e3eae5}
+.source-inline details>summary{width:fit-content;padding:12px 0 0;cursor:pointer;font:600 14px/1.55 var(--sans);color:var(--green)}
+.source-inline details>summary:hover{text-decoration:underline;text-underline-offset:3px}
+.source-inline details p{font-size:15px;line-height:1.75;color:#405a53;margin:9px 0 0}
+.source-inline .outline-code{margin:11px 0}
+.outline-code{min-width:0;overflow-wrap:anywhere}
+.outline-code pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.outline-code .py-line{display:inline-block;width:100%;padding-left:2ch;text-indent:-2ch;vertical-align:top;box-sizing:border-box}
+.outline-code .py-keyword{color:#f7ce99}
+.outline-code .py-literal{color:#a7edc3}
+.outline-code .py-remark{color:#a5c3c3}
+@media(max-width:650px){.source-inline{padding:0 13px 12px}.source-inline details p{font-size:14px}.outline-code pre{font-size:12px}}

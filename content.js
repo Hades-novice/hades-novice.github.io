@@ -269,69 +269,104 @@ window.PORTFOLIO={
         ],
         "technical": [
           {
-            "title": "How does a sequence of images trigger a harvest request?",
-            "text": "DINOv2 encodes each image. A support vector machine (SVM) scores maturity from the current frame and its changes over time. Only images already available for this vial enter the decision.",
-            "code": "frames = history(vial, up_to=now)\nimage = frames[-1]\nx = dinov2(frames)\nsignal = combine(\n    x[-1], changes(x), motion(frames)\n)\nscore = svm.decision_function(signal)\nvalid = wet(image) and good_shape(image)\nif valid and ready(score):\n    request_once(vial, evidence=image)",
-            "note": "A dry vial cannot trigger a request, even when its shape and maturity score look promising."
+            "title": "How does one frame capture a vial’s history?",
+            "text": "I compared DINOv2 features for the current image with the first and recent frames. The features include a global token and two summaries of local patches.",
+            "note": "When history is short, at(k) falls back to the first frame. Four 1,152-dimensional vectors and 24 change magnitudes yield 4,632 SVM inputs.",
+            "source": "stream_model.py · temporal()",
+            "code": "def temporal(x, first, previous):\n    # The three DINOv2 views are the CLS token, patch mean and patch std.\n    def at(k):\n        return previous[-k] if len(previous) >= k else first\n    changes = [x-at(k) for k in (1, 2, 3, 6, 9)]\n    changes.extend([x-first, at(1)-at(2), at(2)-at(3)])\n    motion = np.linalg.norm(np.stack(changes).reshape(8, 3, -1), axis=2)\n    return np.concatenate((x, x-first, changes[0], changes[2], motion.ravel()))",
+            "snippet": "temporal"
           },
           {
-            "title": "How does the system avoid duplicate collections?",
-            "text": "A well can hold different vials over time. The system checks which vial is active, then uses a stable task key to prevent duplicates.",
-            "code": "vial = active_vial(request.well)\nif request.vial != vial:\n    return STALE\nkey = task_key(request)\nif already_sent(key):\n    return check_receipt(key)\nreturn enqueue_once(key, request)",
-            "note": "A missing receipt prompts a status check. An old request cannot act on a replacement vial."
+            "title": "How does the SVM score maturity?",
+            "text": "The temporal vector is compared with the model’s support vectors. Similar inputs produce larger radial basis kernel values.",
+            "note": "d stores squared distances. The last line combines kernel values and a bias into a signed decision value. The resulting readiness score is not a probability.",
+            "source": "stream_model.py · margin()",
+            "code": "def margin(self, key, feat):\n    w, norms, b = self.classifiers[key]\n    d = np.maximum(0, norms + (feat @ feat) - 2*(w @ feat))\n    return float(np.exp(-self.scale*d) @ b[:-1] + b[-1])",
+            "snippet": "margin"
+          },
+          {
+            "title": "How are stale and duplicate frames caught?",
+            "text": "I check the active well, run, vial and image quality before testing whether the observation has been seen.",
+            "note": "A well can hold several vials over time. An image from the previous vial fails the identity check even at the correct position.",
+            "source": "live.py · observe()",
+            "code": "def observe(self, item, vector, digest):\n    loc = address(item)\n    if loc not in self.active:\n        raise ValueError(\"Unregistered address\")\n    bottle, start, stream = self.active[loc]\n    if (item[\"run_id\"] != self.run or item[\"bottle_id\"] != bottle\n            or item[\"image_ok\"] is not True or item.get(\"conflicts\")):\n        raise ValueError(\"Wrong run, bottle, image quality or conflicting evidence\")\n    eid = token(item[\"evidence_id\"])\n    if eid in self.seen:\n        raise ValueError(\"Repeated evidence\")",
+            "snippet": "evidence"
           },
           {
             "title": "How do the four agents work together?",
             "text": "In the multi-agent version, Literature retrieves evidence and Modelling screens solvents using existing PFP results. Supervisor checks the evidence, coordinates tasks and compiles the report. Growth plans layouts and processes observations."
           },
           {
-            "title": "What changes in the RSI-inspired review?",
-            "text": "The review changes how earlier evidence informs the next experiment. I compare policies on fresh vials under matched conditions. Lower error favors the revision, a tie or missing evidence keeps the current policy, and higher error triggers a rollback. The underlying model stays fixed."
+            "title": "How much should sparse trials borrow from history?",
+            "text": "With few vials per setting, estimates fluctuate. I combined observations for that setting with the overall historical mean μ, weighted by m.",
+            "note": "n counts independent vials and s counts those meeting the criterion. Larger m increases pooling. As n grows, observations at that setting carry more weight.",
+            "source": "supervisor_feedback.py · adjusted()",
+            "code": "def adjusted(obs,m):\n    mu=sum(y for q,y in obs.values())/len(obs)\n    return {q:(s+m*mu)/(n+m) for q,(s,n) in summarize(obs).items()}",
+            "snippet": "pool"
+          },
+          {
+            "title": "When does the RSI replay retain a change?",
+            "text": "Supervisor proposes a pooling weight. Fresh vials at previously seen settings test each policy’s predictions. The Brier score is the mean squared difference between the prediction and the observed binary outcome.",
+            "note": "base and trial are the current and proposed weights. A lower score retains the proposal. A higher score reverts it. Ties, identical weights or no comparable vials leave the baseline in place. Model weights stay fixed.",
+            "source": "supervisor_feedback.py · decide()",
+            "code": "def decide(base,trial,table):\n    score=table['brier']\n    if table['fresh']==0 or trial==base:return base,'hold'\n    if score[str(trial)]<score[str(base)]:return trial,'retain'\n    return base,'rollback' if score[str(trial)]>score[str(base)] else 'hold'",
+            "snippet": "rsi"
           }
         ],
         "deckTitle": "The crystal growth loop",
         "deck": [
           {
             "file": "da-en-1.webp",
-            "title": "When to harvest and what to try next",
-            "caption": "Is this vial ready for collection? Which conditions deserve space in the next run?",
-            "alt": "After a confirmed vial change, tracking restarts and the previous history stays intact."
+            "title": "Closed-loop crystal growth",
+            "caption": "I linked images, decisions and device receipts for each vial. Completed rounds then informed the next plate layout.",
+            "alt": "I linked images, decisions and device receipts for each vial. Completed rounds then informed the next plate layout."
           },
           {
             "file": "da-en-2.webp",
-            "title": "How four agents design an experiment",
-            "caption": "Literature finds evidence, Modelling screens solvents, Supervisor controls which records are available, and Growth plans and tracks the experiment.",
-            "alt": "Each layout is locked before the agent can read that round’s results."
+            "title": "Four agents, one experiment",
+            "caption": "Literature and Modelling narrow the options. Growth plans and monitors each vial. Supervisor releases evidence in chronological order.",
+            "alt": "Literature and Modelling narrow the options. Growth plans and monitors each vial. Supervisor releases evidence in chronological order."
           },
           {
             "file": "da-en-3.webp",
-            "title": "How a decision reaches the workstation",
-            "caption": "I built the decision and receipt logic. My teammates integrated the dispensing, transfer, imaging and collection equipment.",
-            "alt": "I built the decision and receipt logic. My teammates integrated the instruments and robot arm."
+            "title": "From a request to a physical action",
+            "caption": "I developed the software that issues requests and verifies receipts. Teammates integrated the robot and laboratory hardware.",
+            "alt": "I developed the software that issues requests and verifies receipts. Teammates integrated the robot and laboratory hardware."
           },
           {
             "file": "da-en-4.webp",
-            "title": "A visible crystal may still need time",
-            "caption": "The model compares a vial with its own earlier images. Morphology, liquid state and the maturity score must agree before collection.",
-            "alt": "All three checks must pass together. The maturity score is a decision value, not a probability."
+            "title": "From a plate to a single vial",
+            "caption": "I combined Hough circle detection and clustering to locate the wells. A confirmed replacement starts a new history at that position.",
+            "alt": "I combined Hough circle detection and clustering to locate the wells. A confirmed replacement starts a new history at that position.",
+            "show": "evidence"
           },
           {
             "file": "da-en-5.webp",
-            "title": "Tracing one request back to its evidence",
-            "caption": "Select a well and follow the vial back to the image that triggered a request. A missing receipt calls for a status check before any retry.",
-            "alt": "A missing receipt calls for a status check. Repeating the command could harvest twice."
+            "title": "From morphology to maturity",
+            "caption": "The examples illustrate crystal appearance and liquid state. I combined DINOv2 features with within-vial changes for an SVM maturity score.",
+            "alt": "The examples illustrate crystal appearance and liquid state. I combined DINOv2 features with within-vial changes for an SVM maturity score.",
+            "show": "temporal"
           },
           {
             "file": "da-en-6.webp",
-            "title": "What should we repeat or explore?",
-            "caption": "Several photos can show the same vial. I counted independent vials when comparing repeats with new conditions.",
-            "alt": "Each round preserves the proposals, the reasons for the choice and the final layout."
+            "title": "Tracking one vial over time",
+            "caption": "The software checks morphology, liquid and maturity together. It records the first qualifying frame, request and confirmed action separately.",
+            "alt": "The software checks morphology, liquid and maturity together. It records the first qualifying frame, request and confirmed action separately.",
+            "show": "margin"
           },
           {
             "file": "da-en-7.webp",
-            "title": "Which lessons should carry over?",
-            "caption": "Fresh vials under the same conditions test a proposed policy change. The workflow keeps a revision only if prediction error falls.",
-            "alt": "Offline replay tests how the policy changes a choice. The underlying model stays fixed."
+            "title": "Allocating limited wells",
+            "caption": "I treated each new vial as an independent repeat and checked the evidence behind replication and exploration choices.",
+            "alt": "I treated each new vial as an independent repeat and checked the evidence behind replication and exploration choices.",
+            "show": "pool"
+          },
+          {
+            "file": "da-en-8.webp",
+            "title": "RSI-inspired policy updates",
+            "caption": "I replayed the same records with a fixed policy, a last-round policy and a cumulative policy. The update controls how much a sparse estimate borrows from the overall mean.",
+            "alt": "I replayed the same records with a fixed policy, a last-round policy and a cumulative policy. The update controls how much a sparse estimate borrows from the overall mean.",
+            "show": "rsi"
           }
         ]
       },
@@ -390,24 +425,48 @@ window.PORTFOLIO={
         ],
         "technical": [
           {
-            "title": "系统如何从连续照片里找出收获时机？",
-            "text": "DINOv2 把图像转成特征。支持向量机（SVM）结合当前画面和前后变化给出成熟分。代码只读取当前瓶已经拍到的照片。",
-            "code": "frames = history(vial, up_to=now)\nimage = frames[-1]\nx = dinov2(frames)\nsignal = combine(\n    x[-1], changes(x), motion(frames)\n)\nscore = svm.decision_function(signal)\nvalid = wet(image) and good_shape(image)\nif valid and ready(score):\n    request_once(vial, evidence=image)",
-            "note": "如果晶形看起来很好，但瓶内已干燥，就不会因为成熟分高而发出收获请求。"
+            "title": "一张照片怎样变成一段生长记录？",
+            "text": "DINOv2 把每帧编码为全局特征、局部均值和标准差。我用当前图像与首帧、近期帧比较，得到变化方向和变化幅度。",
+            "note": "历史不足时，at(k) 用首帧补位。四组 1,152 维特征加上 24 个变化量，得到 SVM 的 4,632 维输入。",
+            "source": "stream_model.py · temporal()",
+            "code": "def temporal(x, first, previous):\n    # The three DINOv2 views are the CLS token, patch mean and patch std.\n    def at(k):\n        return previous[-k] if len(previous) >= k else first\n    changes = [x-at(k) for k in (1, 2, 3, 6, 9)]\n    changes.extend([x-first, at(1)-at(2), at(2)-at(3)])\n    motion = np.linalg.norm(np.stack(changes).reshape(8, 3, -1), axis=2)\n    return np.concatenate((x, x-first, changes[0], changes[2], motion.ravel()))",
+            "snippet": "temporal"
           },
           {
-            "title": "怎样防止一瓶被重复收获？",
-            "text": "同一孔位可以先后放不同的瓶。系统先检查请求对应的瓶是否仍在该位置，再用稳定的任务标识去重。",
-            "code": "vial = active_vial(request.well)\nif request.vial != vial:\n    return STALE\nkey = task_key(request)\nif already_sent(key):\n    return check_receipt(key)\nreturn enqueue_once(key, request)",
-            "note": "回执缺失时先核对已有任务。旧瓶的指令也不能作用于新瓶。"
+            "title": "SVM 如何计算成熟分？",
+            "text": "将当前时序向量与模型保留的支持向量比较。距离越近，对应的径向基核值就越大。",
+            "note": "d 是距离的平方。最后一行对核值加权求和并加偏置，得到决策值。系统把它换算为成熟分，不能把分数直接读成概率。",
+            "source": "stream_model.py · margin()",
+            "code": "def margin(self, key, feat):\n    w, norms, b = self.classifiers[key]\n    d = np.maximum(0, norms + (feat @ feat) - 2*(w @ feat))\n    return float(np.exp(-self.scale*d) @ b[:-1] + b[-1])",
+            "snippet": "margin"
+          },
+          {
+            "title": "如何避免用错瓶或重复读图？",
+            "text": "我先核对孔位、批次、当前瓶号和图像质量，再检查这条观测是否处理过。",
+            "note": "同一孔位会先后放入不同的瓶。旧瓶的照片即使位置正确，也会因为瓶号不符被拦下。",
+            "source": "live.py · observe()",
+            "code": "def observe(self, item, vector, digest):\n    loc = address(item)\n    if loc not in self.active:\n        raise ValueError(\"Unregistered address\")\n    bottle, start, stream = self.active[loc]\n    if (item[\"run_id\"] != self.run or item[\"bottle_id\"] != bottle\n            or item[\"image_ok\"] is not True or item.get(\"conflicts\")):\n        raise ValueError(\"Wrong run, bottle, image quality or conflicting evidence\")\n    eid = token(item[\"evidence_id\"])\n    if eid in self.seen:\n        raise ValueError(\"Repeated evidence\")",
+            "snippet": "evidence"
           },
           {
             "title": "四个智能体怎样分工？",
             "text": "在多智能体版本中，文献智能体检索实验依据，建模智能体利用已有的 PFP 计算结果筛选溶剂。主管智能体核对证据、传递任务并汇总记录，生长智能体负责排板和处理观测。"
           },
           {
-            "title": "RSI 在这里更新什么？",
-            "text": "更新的是下一轮如何使用已有经验。主管智能体提出调整后，我用同条件的新瓶比较策略。误差下降才保留，持平或证据不足就维持原策略，误差变大则回退。基础模型参数保持固定。"
+            "title": "少量复验时，怎样借用历史信息？",
+            "text": "某个条件下只有少数几瓶时，单独估计容易波动。我把该条件的记录与历史总体均值 μ 合并，用 m 调节后者的影响。",
+            "note": "n 表示该条件下的独立瓶数，s 表示达标瓶数。m 越大，估计越接近总体均值。随着 n 增加，该条件自身的记录占比会提高。",
+            "source": "supervisor_feedback.py · adjusted()",
+            "code": "def adjusted(obs,m):\n    mu=sum(y for q,y in obs.values())/len(obs)\n    return {q:(s+m*mu)/(n+m) for q,(s,n) in summarize(obs).items()}",
+            "snippet": "pool"
+          },
+          {
+            "title": "RSI 回放中，何时保留新策略？",
+            "text": "Supervisor 提出新的历史权重。先用过去的数据做预测，再用已知条件下的新瓶比较两种策略的 Brier 分数，即预测概率与实际结果之间的平均平方误差。",
+            "note": "base 是原权重，trial 是候选权重。误差更低时保留，更高时回退。没有可比新瓶、权重相同或误差持平时沿用原值。基础模型参数保持不变。",
+            "source": "supervisor_feedback.py · decide()",
+            "code": "def decide(base,trial,table):\n    score=table['brier']\n    if table['fresh']==0 or trial==base:return base,'hold'\n    if score[str(trial)]<score[str(base)]:return trial,'retain'\n    return base,'rollback' if score[str(trial)]>score[str(base)] else 'hold'",
+            "snippet": "rsi"
           }
         ],
         "deckTitle": "单晶生长与优化闭环",
@@ -415,44 +474,55 @@ window.PORTFOLIO={
           {
             "file": "da-zh-1.webp",
             "title": "单晶生长与优化闭环",
-            "caption": "这一瓶现在要不要收获？下一轮有限的孔位应该分给哪些条件？",
-            "alt": "设备回执确认换瓶后，系统为新瓶重新计时，上一瓶的记录留在原时间线上。"
+            "caption": "实验室的一轮工作从整板照片开始。我把每瓶的图像、判断和执行回执连成一条时间线，再将本轮记录交给下一轮规划。",
+            "alt": "实验室的一轮工作从整板照片开始。我把每瓶的图像、判断和执行回执连成一条时间线，再将本轮记录交给下一轮规划。"
           },
           {
             "file": "da-zh-2.webp",
-            "title": "四个智能体如何设计一次实验？",
-            "caption": "文献智能体提取依据，建模智能体筛选溶剂，主管智能体控制每轮可用的证据，生长智能体排板并追踪晶体。",
-            "alt": "先锁定当轮排板，再读取该轮生长结果，避免让未来信息影响当前选择。"
+            "title": "四个智能体如何分工",
+            "caption": "文献和计算结果限定候选条件，Growth 负责排板与逐瓶判断。Supervisor 按时间开放证据，防止回放时提前看到结果。",
+            "alt": "文献和计算结果限定候选条件，Growth 负责排板与逐瓶判断。Supervisor 按时间开放证据，防止回放时提前看到结果。"
           },
           {
             "file": "da-zh-3.webp",
-            "title": "软件下发请求，设备回传执行记录",
-            "caption": "我开发决策与回执处理软件，团队同学集成配液、转运、成像和收获设备。",
-            "alt": "我负责智能体软件、操作校验和回执处理。机械臂与实验设备由团队同学集成。"
+            "title": "软件与设备如何衔接",
+            "caption": "我负责从实验记录生成操作请求。团队同学集成机械臂与实验设备，执行配液、转运、拍照和换瓶。",
+            "alt": "我负责从实验记录生成操作请求。团队同学集成机械臂与实验设备，执行配液、转运、拍照和换瓶。"
           },
           {
             "file": "da-zh-4.webp",
-            "title": "看见晶体，何时才该收获？",
-            "caption": "一张照片只能说明当前形貌。结合首帧和近期变化，系统同时核对晶形、干湿状态和成熟分。",
-            "alt": "三项条件须同时满足。成熟分用来判断是否达标，不能直接读成概率。"
+            "title": "从整板照片定位到单瓶",
+            "caption": "我用霍夫圆检测和聚类定位瓶口，按行列关联孔位。设备确认换瓶后，新瓶单独计时，旧照片留在原记录里。",
+            "alt": "我用霍夫圆检测和聚类定位瓶口，按行列关联孔位。设备确认换瓶后，新瓶单独计时，旧照片留在原记录里。",
+            "show": "evidence"
           },
           {
             "file": "da-zh-5.webp",
-            "title": "从整板状态追溯到一次收获请求",
-            "caption": "从孔板定位到单瓶，再沿时间线查找触发建议的照片。回执缺失时先核查，不能直接重复下发。",
-            "alt": "相同请求只处理一次。回执未到时先核对设备状态，防止重复收获。"
+            "title": "从晶形到成熟度",
+            "caption": "六张图展示形貌和干湿状态。DINOv2 提取视觉特征，我再计算同一瓶前后帧的差异，用 SVM 给出成熟分。",
+            "alt": "六张图展示形貌和干湿状态。DINOv2 提取视觉特征，我再计算同一瓶前后帧的差异，用 SVM 给出成熟分。",
+            "show": "temporal"
           },
           {
             "file": "da-zh-6.webp",
-            "title": "下一轮，复验还是探索？",
-            "caption": "多张照片可能来自同一瓶。以独立实验瓶为单位比较证据，再为复验和探索分配孔位。",
-            "alt": "每次改动都有依据。程序保留候选方案、选择理由和最终孔位，方便逐轮复核。"
+            "title": "逐帧追踪同一瓶",
+            "caption": "一帧出现优质形貌时，系统还要核对干湿状态和成熟分。日志分开记录首次满足条件、发出请求与设备完成操作的时间。",
+            "alt": "一帧出现优质形貌时，系统还要核对干湿状态和成熟分。日志分开记录首次满足条件、发出请求与设备完成操作的时间。",
+            "show": "margin"
           },
           {
             "file": "da-zh-7.webp",
-            "title": "哪些经验值得带到下一轮？",
-            "caption": "用同条件的新瓶比较两种策略的预测误差。调整有效才保留，证据不足时维持原策略。",
-            "alt": "在历史回放中检验决策策略。基础模型权重保持不变，离线结果只用来解释选方变化。"
+            "title": "有限的孔位如何分配",
+            "caption": "我把独立的新瓶作为复验单位，在重复已有条件与探索相邻条件之间分配孔位，再核验每一项选择的依据。",
+            "alt": "我把独立的新瓶作为复验单位，在重复已有条件与探索相邻条件之间分配孔位，再核验每一项选择的依据。",
+            "show": "pool"
+          },
+          {
+            "file": "da-zh-8.webp",
+            "title": "RSI 实验回放与策略更新",
+            "caption": "我在同一批历史记录上比较固定策略、仅看最近一轮和跨轮累积三种方案。这里调整的是小样本估计对总体均值的依赖程度。",
+            "alt": "我在同一批历史记录上比较固定策略、仅看最近一轮和跨轮累积三种方案。这里调整的是小样本估计对总体均值的依赖程度。",
+            "show": "rsi"
           }
         ]
       }
@@ -521,16 +591,28 @@ window.PORTFOLIO={
         ],
         "technical": [
           {
+            "title": "How do multiple edges enter one fit?",
+            "text": "I kept the same configuration order for all edges, scaled measured and simulated signals by uncertainty and selected the fitting intervals.",
+            "note": "Each row represents the same configuration across edges. Concatenating along axis 1 prepares the joint input for a solver that estimates shared weights.",
+            "source": "multiedge_configuration_posterior.py · dual_fit()",
+            "code": "edge_count = len(matrices)\nblocks, targets = [], []\nfor matrix, experiment, sigma in zip(matrices, experiments, sigmas):\n    scale = math.sqrt(int(train.sum()) * edge_count)\n    blocks.append(matrix[:, train] / sigma[train][None, :] / scale)\n    targets.append(experiment[train] / sigma[train] / scale)\nstandardized_spectra = np.concatenate(blocks, axis=1)\nstandardized_experiment = np.concatenate(targets)",
+            "snippet": "joint"
+          },
+          {
+            "title": "How do weights become material features?",
+            "text": "In a geometry pilot, I renormalized weights over matched relaxed structures and aggregated features for each material.",
+            "note": "w @ x is the weighted mean. sd captures variation across structures. Material-level splits keep configurations from one sample in the same partition.",
+            "source": "mace_geometry_pilot.py · extract_sample()",
+            "code": "if not values:\n    raise ValueError(\"no matched relaxed structures\")\nx, w = np.vstack(values), np.asarray(weights)\nw /= w.sum()\nmean = w @ x\nsd = np.sqrt(w @ ((x - mean) ** 2))",
+            "snippet": "geometry"
+          },
+          {
             "title": "How can FEFF simulations be reused?",
-            "text": "I group sites by absorber and local coordination under identical calculation settings. Matching sites share a representative spectrum, but each occurrence still counts in the average.",
-            "code": "spectra = []\nfor site in absorbers:\n    key = fingerprint(site, settings)\n    if key not in cache:\n        cache[key] = feff(site)\n    spectra.append(cache[key])\nreturn mean(spectra)",
-            "note": "If two of three sites share a fingerprint, two simulations suffice. The average still covers all three sites."
+            "text": "I group sites by absorber and local coordination under identical calculation settings. Matching sites share a representative spectrum, but each occurrence still counts in the average."
           },
           {
             "title": "What does a posterior probability mean here?",
-            "text": "It is a model-dependent estimate based on the candidate pool, priors, spectral model, and experimental constraints. It should not be read as direct observation of a unique atomic structure.",
-            "code": "prior = initial_weights(share, energy)\ndef loss(w):\n    error = spectral_error(w, train)\n    return error + penalty * KL(w, prior)\n\nw = minimize_on_simplex(loss)\ncheck_fit(w, held_out_regions)",
-            "note": "The weights are nonnegative and sum to one. The prior anchors the fit while the measured spectra constrain each contribution."
+            "text": "It is a model-dependent estimate based on the candidate pool, priors, spectral model, and experimental constraints. It should not be read as direct observation of a unique atomic structure."
           },
           {
             "title": "How is overfitting addressed?",
@@ -545,33 +627,49 @@ window.PORTFOLIO={
         "deck": [
           {
             "file": "heo-en-1.webp",
-            "title": "One composition, many atomic arrangements",
-            "caption": "A measured spectrum combines signals from many sites. I estimate which arrangements can jointly explain that signal.",
-            "alt": "I built the agent that connects structure generation, batch simulation and multi-edge fitting."
+            "title": "Connecting atomic arrangements to measurements",
+            "caption": "I generated structures consistent with the experimental constraints, then used several absorption edges to estimate each structure’s weight.",
+            "alt": "I generated structures consistent with the experimental constraints, then used several absorption edges to estimate each structure’s weight."
           },
           {
             "file": "heo-en-2.webp",
-            "title": "Equal atom counts, different neighbors",
-            "caption": "The two structures have equal atom counts but different neighbors. Relaxed energies and representation in the candidate pool inform the initial weights.",
-            "alt": "Composition limits the atom counts. Spectroscopy helps distinguish local environments."
+            "title": "Local variation at fixed composition",
+            "caption": "These local views show different neighbours. I tracked coordination statistics across sampling runs to check that representative structures preserved diversity.",
+            "alt": "These local views show different neighbours. I tracked coordination statistics across sampling runs to check that representative structures preserved diversity."
           },
           {
             "file": "heo-en-3.webp",
-            "title": "How can we avoid duplicate simulations?",
-            "caption": "Sites with matching fingerprints can share a simulation. Their multiplicity still matters when averaging the spectra.",
-            "alt": "Each task retains its structure and absorption edge so a failed calculation can be rerun alone."
+            "title": "From site spectra to a configuration spectrum",
+            "caption": "Equivalent sites with identical simulation settings share a FEFF calculation. Their multiplicities enter the weighted average.",
+            "alt": "Equivalent sites with identical simulation settings share a FEFF calculation. Their multiplicities enter the weighted average."
           },
           {
             "file": "heo-en-4.webp",
-            "title": "One set of weights for several spectra",
-            "caption": "All measured edges for one sample share a set of weights. Held-out energy intervals test whether the fit reconstructs unseen parts of the spectra.",
-            "alt": "The weights estimate spectral contributions. Several structures may be compatible with one spectrum."
+            "title": "Aligning experimental spectra",
+            "caption": "I aligned energy and intensity for each edge, scaled residuals by uncertainty and preserved a common configuration order.",
+            "alt": "I aligned energy and intensity for each edge, scaled residuals by uncertainty and preserved a common configuration order.",
+            "show": "joint"
           },
           {
             "file": "heo-en-5.webp",
-            "title": "Predicting and measuring Faradaic efficiency",
-            "caption": "I compare predictions from composition and weighted structures with measurements derived from NMR and electrolysis charge, matching each product and condition.",
-            "alt": "Match material, conditions and product to compare predictions with measurements on held-out materials."
+            "title": "A joint fit across absorption edges",
+            "caption": "I initialized weights from energy and representation in the candidate pool, then fitted all edges together. Two measured and reconstructed curves are shown.",
+            "alt": "I initialized weights from energy and representation in the candidate pool, then fitted all edges together. Two measured and reconstructed curves are shown.",
+            "show": "joint"
+          },
+          {
+            "file": "heo-en-6.webp",
+            "title": "Describing a material with a distribution",
+            "caption": "Each point links relaxed energy and posterior weight to a configuration. I aggregated local features at the material level.",
+            "alt": "Each point links relaxed energy and posterior weight to a configuration. I aggregated local features at the material level.",
+            "show": "geometry"
+          },
+          {
+            "file": "heo-en-7.webp",
+            "title": "Faradaic efficiency for ethanol and n-propanol",
+            "caption": "I compared composition, weighted features and PFP adsorption descriptors against FE calculated from NMR product amounts and charge in the same time window.",
+            "alt": "I compared composition, weighted features and PFP adsorption descriptors against FE calculated from NMR product amounts and charge in the same time window.",
+            "show": "geometry"
           }
         ]
       },
@@ -630,16 +728,28 @@ window.PORTFOLIO={
         ],
         "technical": [
           {
+            "title": "如何把多条吸收边交给同一个求解器？",
+            "text": "我让各吸收边的矩阵按相同构型顺序排列，用实验不确定度缩放实测和模拟信号，并只取拟合区间。",
+            "note": "每行代表同一个构型，axis=1 把不同吸收边的特征接在一起。这一步准备联合拟合的输入，后续求解器才估计共享权重。",
+            "source": "multiedge_configuration_posterior.py · dual_fit()",
+            "code": "edge_count = len(matrices)\nblocks, targets = [], []\nfor matrix, experiment, sigma in zip(matrices, experiments, sigmas):\n    scale = math.sqrt(int(train.sum()) * edge_count)\n    blocks.append(matrix[:, train] / sigma[train][None, :] / scale)\n    targets.append(experiment[train] / sigma[train] / scale)\nstandardized_spectra = np.concatenate(blocks, axis=1)\nstandardized_experiment = np.concatenate(targets)",
+            "snippet": "joint"
+          },
+          {
+            "title": "构型概率怎样用于材料性能分析？",
+            "text": "在几何特征试验中，我对成功匹配到的弛豫结构重新归一化权重。每种材料汇总成一行特征。",
+            "note": "w @ x 计算加权均值，sd 保留不同构型之间的差异。划分训练集与测试集时按材料分组，避免同一样品跨集合。",
+            "source": "mace_geometry_pilot.py · extract_sample()",
+            "code": "if not values:\n    raise ValueError(\"no matched relaxed structures\")\nx, w = np.vstack(values), np.asarray(weights)\nw /= w.sum()\nmean = w @ x\nsd = np.sqrt(w @ ((x - mean) ** 2))",
+            "snippet": "geometry"
+          },
+          {
             "title": "怎样减少重复的 FEFF 计算？",
-            "text": "在同一计算设置下，我按吸收元素和局域配位生成指纹。相同指纹复用代表谱，合成平均谱时保留每个位点的贡献。",
-            "code": "spectra = []\nfor site in absorbers:\n    key = fingerprint(site, settings)\n    if key not in cache:\n        cache[key] = feff(site)\n    spectra.append(cache[key])\nreturn mean(spectra)",
-            "note": "例如三个位置中有两个属于同一类，模拟两次即可，最后仍按三个位置求平均。"
+            "text": "在同一计算设置下，我按吸收元素和局域配位生成指纹。相同指纹复用代表谱，合成平均谱时保留每个位点的贡献。"
           },
           {
             "title": "后验概率代表什么？",
-            "text": "它是依赖候选池、先验、谱学模型和实验约束的概率估计，不应直接解释为观测到了唯一原子结构。",
-            "code": "prior = initial_weights(share, energy)\ndef loss(w):\n    error = spectral_error(w, train)\n    return error + penalty * KL(w, prior)\n\nw = minimize_on_simplex(loss)\ncheck_fit(w, held_out_regions)",
-            "note": "所有权重都不小于零，加起来等于一。先验给出起点，实测谱再约束每个构型能占多大份额。"
+            "text": "它是依赖候选池、先验、谱学模型和实验约束的概率估计，不应直接解释为观测到了唯一原子结构。"
           },
           {
             "title": "如何检查过拟合？",
@@ -654,33 +764,49 @@ window.PORTFOLIO={
         "deck": [
           {
             "file": "heo-zh-1.webp",
-            "title": "同一种组成，可以有哪些原子排列？",
-            "caption": "实验谱汇总了许多原子周围的信号。我的目标是估计哪些排列能共同解释这条谱。",
-            "alt": "我独立开发了智能体与计算流程，串联构型生成、批量计算和多吸收边联合拟合。"
+            "title": "把原子排列与实验谱联系起来",
+            "caption": "同样的元素组成可以对应许多原子排列。我从实验条件出发生成候选结构，再用多种元素的实测谱估计每个构型的权重。",
+            "alt": "同样的元素组成可以对应许多原子排列。我从实验条件出发生成候选结构，再用多种元素的实测谱估计每个构型的权重。"
           },
           {
             "file": "heo-zh-2.webp",
-            "title": "原子数量相同，近邻环境可以不同",
-            "caption": "两个构型的元素数量相同，近邻关系却不同。弛豫能量和构型代表的份额共同决定初始权重。",
-            "alt": "成分分析约束元素数量，局域配位的差异还需要实验谱来区分。"
+            "title": "同一组成下的局域差异",
+            "caption": "局部图中相同元素的近邻不同。我比较不同采样规模下的近邻统计，检查保留的代表构型是否覆盖常见和少见的排列。",
+            "alt": "局部图中相同元素的近邻不同。我比较不同采样规模下的近邻统计，检查保留的代表构型是否覆盖常见和少见的排列。"
           },
           {
             "file": "heo-zh-3.webp",
-            "title": "相似位点，如何避免重复计算？",
-            "caption": "相同指纹的位点可复用一次模拟。合成整条谱时，仍要按每类位点出现的次数计入贡献。",
-            "alt": "保存构型、吸收边和计算任务之间的对应关系，缺失结果可以单独补算。"
+            "title": "从位点谱合成构型谱",
+            "caption": "我把相同计算设置下的局域环境分组，让等价位点复用 FEFF 结果。合成谱时再按出现次数加权。",
+            "alt": "我把相同计算设置下的局域环境分组，让等价位点复用 FEFF 结果。合成谱时再按出现次数加权。"
           },
           {
             "file": "heo-zh-4.webp",
-            "title": "一组权重，如何同时解释多条实验谱？",
-            "caption": "同一样品的多条吸收谱共用一组权重。我留出连续能量区间，检查模型能否重建未参与拟合的谱段。",
-            "alt": "权重描述候选构型对实验谱的贡献。多种结构都可能与同一条谱相容。"
+            "title": "校准多条实测谱",
+            "caption": "我逐边对齐能量并归一化强度。计算时按同一构型顺序拼接各条谱，用各自的不确定度缩放残差。",
+            "alt": "我逐边对齐能量并归一化强度。计算时按同一构型顺序拼接各条谱，用各自的不确定度缩放残差。",
+            "show": "joint"
           },
           {
             "file": "heo-zh-5.webp",
-            "title": "乙醇与正丙醇的法拉第效率如何对照？",
-            "caption": "用组成与加权结构特征做预测，另以核磁产物量和电解电荷计算实测值，按材料、工况和产物逐项对照。",
-            "alt": "按材料、工况和产物配对，在留出材料上比较乙醇和正丙醇的预测值与实测值。"
+            "title": "让一组权重同时解释多条谱",
+            "caption": "我用结构能量和候选占比给出初始权重，再联合拟合多条吸收边。图中展示两条边的实测与重建曲线。",
+            "alt": "我用结构能量和候选占比给出初始权重，再联合拟合多条吸收边。图中展示两条边的实测与重建曲线。",
+            "show": "joint"
+          },
+          {
+            "file": "heo-zh-6.webp",
+            "title": "用分布描述一份材料",
+            "caption": "横轴是弛豫能量，纵轴是后验权重。分布中每个点都能关联到具体构型，局域结构特征按权重汇总到材料层面。",
+            "alt": "横轴是弛豫能量，纵轴是后验权重。分布中每个点都能关联到具体构型，局域结构特征按权重汇总到材料层面。",
+            "show": "geometry"
+          },
+          {
+            "file": "heo-zh-7.webp",
+            "title": "乙醇与正丙醇的法拉第效率",
+            "caption": "预测端比较组成、构型加权特征和 PFP 吸附特征。实验端由同一时间窗的核磁产物量和电解电荷计算实测值，按材料和工况对照。",
+            "alt": "预测端比较组成、构型加权特征和 PFP 吸附特征。实验端由同一时间窗的核磁产物量和电解电荷计算实测值，按材料和工况对照。",
+            "show": "geometry"
           }
         ]
       }
