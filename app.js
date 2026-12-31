@@ -40,184 +40,149 @@ function visual(p,extra=''){
 }
 function projectImage(p){
  if (p.id !== 'deepassemble') return visual(p);
- return `<a class="film" href="${href('deepassemble.html','demo')}" aria-label="${t().demoLink} (1:32)">
+ return `<a class="film" href="${href('deepassemble.html','demo')}" aria-label="${t().demoLink} (0:38)">
    <img src="assets/deepassemble-demo-cover.jpg" width="1920" height="1080" loading="lazy" alt="">
-   <span aria-hidden="true">▶ &nbsp; ${t().demoLink} &nbsp; 1:32</span>
+   <span aria-hidden="true">▶ &nbsp; ${t().demoLink} &nbsp; 0:38</span>
  </a>`;
 }
 function home(){
  const selected=view==='engineering'?['industrial-sensing','emergency','deepassemble','heo'].map(id=>data.projects.find(p=>p.id===id)):data.projects.filter(p=>p.id!=='emergency'); const cards=selected.map((p,i)=>`<article class="project-row" id="project-${p.id}">${projectImage(p)}<div class="project-copy"><div class="meta">${text(p).meta}</div><h3>${p.name}</h3><div class="subtitle">${text(p).subtitle}</div><p>${view==='research'?text(p).summary:text(p).engineering}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div><a class="text-link" href="${href(p.id+'.html')}">${t().read} ${arrow}</a>${p.id==='deepassemble'?` <a class="text-link project-demo-link" href="${href('deepassemble.html','demo')}">${lang==='zh'?'观看演示':'Watch demo'} ${arrow}</a>`:''}</div></article>`).join('');
- return `<main id="main"><div class="wrap"><section class="hero"><div><div class="eyebrow">${t().eyebrow}</div><h1>${t().hero}</h1><p class="hero-lead">${t().lead}</p><div class="actions"><a class="btn primary" href="#work">${t().explore}<span aria-hidden="true">↓</span></a><a class="btn" href="assets/Hong_Hu_CV_${lang==='zh'?'ZH':'EN'}.pdf" download>${t().cv}<span aria-hidden="true">↓</span></a><a class="text-link demo-entry" href="${href('deepassemble.html','demo')}"><span aria-hidden="true">▶</span> ${t().demoLink} · 1:32</a></div><div class="hero-note"><span class="dot"></span>${t().available}<a class="text-link" href="${href('interview.html')}">${t().presentation} ↗</a></div></div><div class="hero-art"><span class="art-caption">OBSERVE / MODEL / ACT / LEARN</span><div class="portrait-panel"><img src="assets/portrait.jpg" alt="${lang==='zh'?'胡鸿的个人照片':'Portrait of Hong Hu'}" width="338" height="363"></div></div></section><section class="section" id="work"><div class="section-heading"><div><h2>${t().selectedTitle}</h2></div><div class="view-switch" role="group" aria-label="${lang==='zh'?'项目介绍视角':'Project perspective'}"><button data-view="research" class="${view==='research'?'active':''}" aria-pressed="${view==='research'}">${t().research}</button><button data-view="engineering" class="${view==='engineering'?'active':''}" aria-pressed="${view==='engineering'}">${t().engineering}</button></div></div>${cards}</section></div><section class="band" id="publications"><div class="wrap section"><div class="section-heading"><div><h2>${t().pubTitle}</h2></div><a class="text-link" href="${data.scholar}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div><article class="publication"><div class="pub-venue">Scientific Reports<b>2026</b></div><div><h3 class="pub-title">P2D-former for time-series forecasting with period-aware 2D representations and exogenous covariates</h3><p class="pub-finding">${t().pub1line}</p><p class="pub-author">${t().pub1authors}<br>Scientific Reports 16, 17218 · DOI: 10.1038/s41598-026-45499-w</p></div><div class="pub-links"><a class="text-link" href="${data.projects[2].doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a></div></article><article class="publication"><div class="pub-venue">IEEE IICSPI<b>2025</b></div><div><h3 class="pub-title">A Method for False Alarm Identification in Industrial Gas Detection Systems through the Integration of Meteorological and Multi-Sensor Data</h3><p class="pub-finding">${t().pub2line}</p><p class="pub-author">${t().pub2authors}<br>IEEE IICSPI 2025, pp. 208–215 · DOI: 10.1109/IICSPI66775.2025.11437860</p></div><div class="pub-links"><a class="text-link" href="${data.projects[3].doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a></div></article></div></section><section class="wrap section" id="background"><div class="section-heading"><h2>${t().backgroundTitle}</h2></div><div class="background-grid"><div><div class="subheading">${t().education}</div>${data.education.map(x=>`<div class="timeline-item"><time>${x.date}</time><div><h3>${text(x).title}</h3><p>${text(x).text}</p></div></div>`).join('')}</div><div><div class="subheading">${t().skills}</div>${data.skills.map(x=>`<div class="skill"><h3>${text(x).title}</h3><p>${text(x).text}</p></div>`).join('')}</div></div><div class="awards">${t().awards}</div></section>${contact()}</main>`;
+ return `<main id="main"><div class="wrap"><section class="hero"><div><div class="eyebrow">${t().eyebrow}</div><h1>${t().hero}</h1><p class="hero-lead">${t().lead}</p><div class="actions"><a class="btn primary" href="#work">${t().explore}<span aria-hidden="true">↓</span></a><a class="btn" href="assets/Hong_Hu_CV_${lang==='zh'?'ZH':'EN'}.pdf" download>${t().cv}<span aria-hidden="true">↓</span></a><a class="text-link demo-entry" href="${href('deepassemble.html','demo')}"><span aria-hidden="true">▶</span> ${t().demoLink} · 0:38</a></div><div class="hero-note"><span class="dot"></span>${t().available}<a class="text-link" href="${href('interview.html')}">${t().presentation} ↗</a></div></div><div class="hero-art"><span class="art-caption">OBSERVE / MODEL / ACT / LEARN</span><div class="portrait-panel"><img src="assets/portrait.jpg" alt="${lang==='zh'?'胡鸿的个人照片':'Portrait of Hong Hu'}" width="338" height="363"></div></div></section><section class="section" id="work"><div class="section-heading"><div><h2>${t().selectedTitle}</h2></div><div class="view-switch" role="group" aria-label="${lang==='zh'?'项目介绍视角':'Project perspective'}"><button data-view="research" class="${view==='research'?'active':''}" aria-pressed="${view==='research'}">${t().research}</button><button data-view="engineering" class="${view==='engineering'?'active':''}" aria-pressed="${view==='engineering'}">${t().engineering}</button></div></div>${cards}</section></div><section class="band" id="publications"><div class="wrap section"><div class="section-heading"><div><h2>${t().pubTitle}</h2></div><a class="text-link" href="${data.scholar}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div><article class="publication"><div class="pub-venue">Scientific Reports<b>2026</b></div><div><h3 class="pub-title">P2D-former for time-series forecasting with period-aware 2D representations and exogenous covariates</h3><p class="pub-finding">${t().pub1line}</p><p class="pub-author">${t().pub1authors}<br>Scientific Reports 16, 17218 · DOI: 10.1038/s41598-026-45499-w</p></div><div class="pub-links"><a class="text-link" href="${data.projects[2].doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a></div></article><article class="publication"><div class="pub-venue">IEEE IICSPI<b>2025</b></div><div><h3 class="pub-title">A Method for False Alarm Identification in Industrial Gas Detection Systems through the Integration of Meteorological and Multi-Sensor Data</h3><p class="pub-finding">${t().pub2line}</p><p class="pub-author">${t().pub2authors}<br>IEEE IICSPI 2025, pp. 208–215 · DOI: 10.1109/IICSPI66775.2025.11437860</p></div><div class="pub-links"><a class="text-link" href="${data.projects[3].doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a></div></article></div></section><section class="wrap section" id="background"><div class="section-heading"><h2>${t().backgroundTitle}</h2></div><div class="background-grid"><div><div class="subheading">${t().education}</div>${data.education.map(x=>`<div class="timeline-item"><time>${x.date}</time><div><h3>${text(x).title}</h3><p>${text(x).text}</p></div></div>`).join('')}</div><div><div class="subheading">${t().skills}</div>${data.skills.map(x=>`<div class="skill"><h3>${text(x).title}</h3><p>${text(x).text}</p></div>`).join('')}</div></div><div class="awards">${t().awards}</div></section>${contact()}</main>`;
 }
 function methodContent(){const s=text(project).steps[step];return `<h3>${s.head}</h3><p>${s.body}</p><div class="method-formula">${s.formula}</div>`}
 function deepAssembleDemo(){
   const zh=lang==='zh';
   const chapters=[
-    [0,'项目开场','Introduction'],
-    [8,'自动配液','Liquid handling'],
-    [24,'样品转运与封盖','Transfer and capping'],
-    [48,'成像与监测','Imaging and monitoring'],
-    [72,'决策与收获','Decision and harvest']
+    [3,'自动配液','Dispensing'],[9,'机械臂转运','Robotic transfer'],
+    [15,'调节瓶盖','Capping'],[21,'定位','Positioning'],
+    [27,'定时成像','Imaging'],[33,'收获','Collection']
   ];
   return `<section id="demo" class="project-demo" aria-labelledby="demo-title">
-    <div class="demo-heading"><h2 id="demo-title">${zh?'完整流程演示':'Full workflow demo'}</h2><span>1:32</span></div>
-    <p>${zh?'从自动配液、样品转运和封盖，到图像监测与收获决策。':'Follow the workflow from automated liquid handling, transfer, and capping to image-based monitoring and harvest decisions.'}</p>
+    <div class="demo-heading"><h2 id="demo-title">${zh?'自动化实验平台':'Automated laboratory workflow'}</h2><span>0:38</span></div>
+    <p>${zh?'从配液到收获，跟随一瓶样品看设备怎样执行实验。':'Follow a vial through dispensing, transfer, imaging and collection.'}</p>
     <video id="demo-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/deepassemble-demo-cover.jpg" aria-labelledby="demo-title">
-      <source src="assets/deepassemble-demo.mp4" type="video/mp4">
-      <a href="assets/deepassemble-demo.mp4">${zh?'打开 MP4 视频':'Open the MP4 video'}</a>
+      <source src="assets/deepassemble-lab.mp4" type="video/mp4">
+      <a href="assets/deepassemble-lab.mp4">${zh?'打开 MP4 视频':'Open the MP4 video'}</a>
     </video>
     <div class="demo-chapters" role="group" aria-label="${zh?'视频章节':'Video chapters'}">${chapters.map(([seconds,cn,en])=>`<button type="button" data-demo-time="${seconds}" aria-controls="demo-video"><span>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</span> ${zh?cn:en}</button>`).join('')}</div>
     <p class="note">${zh?'我独立开发智能体与决策工作流，实验设备集成由团队同学完成。':'I independently developed the agent and decision workflow. Teammates integrated the experimental hardware.'}</p>
   </section>`;
 }
-function labStory(heo,zh){
- const rows=heo?(zh?[
- ['构型','相同组成能对应多少种排列？','XRD 限定晶相，ICP 和 XPS 分别约束整体与表面组成。改变原子的近邻排布，保留不同局域环境。','实验约束','候选原子构型'],
- ['弛豫','先给每种构型一个起点','用 MACE 弛豫候选构型。结合构型出现频次与弛豫能量，得到后续拟合的先验权重。','候选构型','弛豫结构与先验权重'],
- ['谱学','哪些构型能解释实测谱？','汇总等价吸收位点，用 FEFF 计算不同元素的模拟谱。逐个吸收边对齐实测 XANES，再用同一组权重合成各元素的谱。','局域原子环境','多吸收边模拟谱'],
- ['后验','怎样检查权重是否可靠？','拟合时要求权重非负、总和为一，用 KL 散度约束它们偏离先验的幅度。留出连续能量区间，检查重建谱的误差。','实测谱与模拟谱','用于性能建模的构型分布']
- ]:[
- ['Structures','One composition, many arrangements','XRD constrains the phase. ICP and XPS constrain bulk and surface composition. Vary neighboring atoms to sample distinct local environments.','Experimental constraints','Candidate structures'],
- ['Relaxation','Assign starting weights','Relax candidates with MACE. Combine their sampling frequencies and relaxed energies to assign prior weights.','Candidates','Relaxed structures and priors'],
- ['Spectra','Which structures explain the spectra?','Pool equivalent absorber sites and simulate spectra with FEFF. Align each edge to measured XANES and reconstruct every edge with shared weights.','Local environments','Multi-edge spectra'],
- ['Posterior','How well do the weights transfer?','Fit nonnegative weights that sum to one. A KL penalty limits drift from the prior. Check reconstruction error over withheld energy intervals.','Simulated and measured spectra','Distribution for FE modeling']
- ]):(zh?[
- ['文献','哪些实验条件有文献依据？','文献智能体检索相近的单晶生长方法，整理溶剂选择、操作条件与对应出处，交给后续模块核对。','目标材料与文献','有出处的候选条件'],
- ['建模','哪些溶剂值得先试？','建模智能体读取已有的 PFP 计算结果，将候选溶剂与计算证据对应起来，给出建议顺序。','候选条件与已有计算','溶剂排序与依据'],
- ['主管','怎样把建议交给实验系统？','主管智能体核对文献与计算依据，把可执行条件交给生长智能体。每轮结束后汇总操作记录，供下一轮复验或探索。','候选排序与证据','实验任务与反馈记录'],
- ['生长','同一块板上，每瓶都要单独判断','生长智能体分配孔位，结合 DINOv2 与 SVM 追踪成熟度。点击示意孔位，查看观察、请求与设备回执的区别。','排板与连续图像','逐瓶记录与下一轮计划']
- ]:[
- ['Literature','Which conditions have precedent?','The literature agent retrieves related growth methods and links proposed solvents and operating conditions to their sources.','Target material and papers','Sourced conditions'],
- ['Modeling','Which solvents should we try first?','The modeling agent matches solvent candidates to existing PFP calculations and ranks them with supporting evidence.','Candidates and existing calculations','Solvent ranking'],
- ['Supervisor','How does a proposal reach the lab?','The supervisor checks references and calculations, hands feasible tasks to the growth agent, and collects feedback for replication or exploration.','Ranking and evidence','Tasks and feedback'],
- ['Growth','Each vial has its own history','The growth agent assigns wells and tracks maturity with DINOv2 and an SVM. Select a well to inspect an observation, request or device receipt.','Plate and image sequences','Vial histories and next plan']
- ]);
- const entries=zh?[
- ['文献检索','生长方法','条件与出处'],['候选溶剂','PFP 结果匹配','建议顺序'],['证据核对','任务下发','回执汇总 ↺']
- ]:[['Search papers','Extract methods','Link to sources'],['List solvents','Match PFP results','Rank candidates'],['Check evidence','Assign tasks','Collect receipts ↺']];
- const wells=zh?['继续观察 · 生长变化不足，保留历史。','请求已发出 · 等待设备确认收获。','已确认换瓶 · 新瓶独立计时。']:['Observe · Keep tracking the same vial.','Requested · Await harvest confirmation.','Replaced · Start a fresh vial history.'];
- const plate=`<div class="lab-plate"><small>${zh?'模拟孔板 · 点击任一孔位':'Illustrative plate · Select a well'}</small><div>${[0,1,0,2,0,2,1,0,1,0,2,1].map((n,k)=>`<button type="button" data-well="${wells[n]}" aria-pressed="${k===0}" aria-label="${zh?'示意孔位':'Example well'} ${k+1}">${['◷','↗','✓'][n]}</button>`).join('')}</div><output>${wells[0]}</output></div>`;
- return `<div class="workflow-gallery lab-story">
- <div class="lab-tabs">${rows.map(([name],i)=>`<button type="button" class="lab-step" aria-pressed="${i===0}" aria-controls="workflow-track">0${i+1} · ${name}</button>`).join('')}</div>
- <div class="workflow-track" id="workflow-track" tabindex="0" aria-label="${zh?'滑动查看流程':'Swipe through the workflow'}">${rows.map(([name,title,desc,input,out],i)=>`<figure inert class="lab-scene"><div><small>${heo?(zh?'构型推断案例':'Structure inference'):(zh?'四智能体 · 脱敏演示':'Four agents · Illustrative demo')}</small><h3>${title}</h3><p>${desc}</p><b>${input} → ${out}</b></div>${heo?`<canvas width="384" height="192" data-heo-art="${['composition','structures','spectra','probability'][i]}" aria-hidden="true"></canvas>`:i===3?plate:`<div class="lab-chain">${entries[i].map(e=>`<span>${e}</span>`).join('')}</div>`}</figure>`).join('')}</div>
- <div class="workflow-controls"><button type="button" data-workflow-prev aria-label="${zh?'上一步':'Previous'}" disabled>‹</button><span data-workflow-index aria-live="polite">1 / 4</span><button type="button" data-workflow-next aria-label="${zh?'下一步':'Next'}">›</button></div></div>`;
-}
-function deepAssembleOverview(){
-  const zh=lang==='zh';
+// Shared state survives a language change, without loading slide images on a collapsed page.
+const deckState={open:false,index:0};
+function researchDeck(c){
+  const zh=lang==='zh', n=c.deck.length;
   return `<section class="workflow-overview" id="workflow" aria-labelledby="workflow-title">
-    <details class="workflow-disclosure">
-      <summary>
-        <h2 id="workflow-title">${zh?'四智能体协作与单晶生长':'Four agents for crystal growth'}</h2>
-        <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View details'}</span><span class="workflow-hide">${zh?'收起详情':'Hide details'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
-      </summary>
-      ${labStory(false,zh)}
-    </details>
-  </section>`;
-}
-function heoStage([art,name,caption]){
-  return `<canvas width="384" height="192" data-heo-art="${art}" aria-hidden="true"></canvas>
-    <h4>${name}</h4><p>${caption}</p>`;
-}
-function heoPerformanceFigure(zh){
-  const [title,prediction,measurement,comparison]=zh?[
-    '乙醇与正丙醇 FE：预测与实测',
-    ['模型预测',[
-      ['inputs','构型权重 + ICP','图 1 的后验概率、局域结构和元素组成'],
-      ['adsorption','PFP 吸附候选','CO、乙醛及共吸附态，按构型和位点匹配']
-    ],['models','汇总特征并建模','概率加权汇总结构描述符，比较加入 PFP 能量特征的模型'],['products','预测 FE','分别输出乙醇、正丙醇 FE (%)']],
-    ['实测 FE 换算',[
-      ['charge','电解电荷','对同一采样时间窗的电流积分，得到总电荷 Q'],
-      ['nmr','NMR 产物定量','测得该时间窗内乙醇和正丙醇的物质的量']
-    ],['ratio','按产物分别换算','FE = 100 × 产物对应电荷 / 电解总电荷'],['products','实测 FE','乙醇、正丙醇 FE (%)，用于训练和留出评估']],
-    ['compare','预测与实测对照','按相同样品、工况和产物配对，在留出样品上计算误差。']
-  ]:[
-    'Ethanol and n-propanol FE: prediction and measurement',
-    ['Model prediction',[
-      ['inputs','Weights + ICP','Posterior weights from Figure 1, local structures, and elemental composition'],
-      ['adsorption','PFP adsorption candidates','Match CO, acetaldehyde, and co-adsorption states by structure and site']
-    ],['models','Feature aggregation and modeling','Aggregate structure descriptors using posterior weights and test models with PFP energy features'],['products','Predicted FE','Separate ethanol and n-propanol FE (%) outputs']],
-    ['Measured FE calculation',[
-      ['charge','Electrolysis charge','Integrate current over the sample collection window to obtain total charge Q'],
-      ['nmr','NMR product quantification','Quantify ethanol and n-propanol collected in the same window']
-    ],['ratio','Calculate FE by product','FE = 100 × product-equivalent charge / total electrolysis charge'],['products','Measured FE','Ethanol and n-propanol FE (%) for training and held-out evaluation']],
-    ['compare','Predicted vs. measured','Match sample, condition, and product, then compute error on held-out samples.']
-  ];
-  return `<figure class="heo-flow heo-fe">
-    <figcaption><span>${zh?'图 2':'Figure 2'}</span><h3>${title}</h3></figcaption>
-    <div class="heo-fe-map">
-      ${[prediction,measurement].map(([label,inputs,method,output],index)=>`<div class="heo-fe-lane ${index?'heo-fe-measured':'heo-fe-predicted'}" role="group" aria-label="${label}">
-        <h4 class="heo-fe-label">${label}</h4>
-        <ol class="heo-fe-steps">
-          <li class="heo-fe-sources" aria-label="${zh?'两项输入':'Two inputs'}">
-            ${inputs.map(input=>`<div class="heo-fe-source">${heoStage(input)}</div>`).join('')}
-          </li>
-          <li>${heoStage(method)}</li>
-          <li>${heoStage(output)}</li>
-        </ol>
-      </div>`).join('')}
-      <div class="heo-fe-comparison">${heoStage(comparison)}</div>
+  <details class="workflow-disclosure" ${deckState.open?'open':''}>
+    <summary><h2 id="workflow-title">${c.deckTitle}</h2>
+      <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View slides'}</span><span class="workflow-hide">${zh?'收起详情':'Hide slides'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
+    </summary>
+    <div class="deck-host">
+      <div class="research-deck" role="region" aria-label="${c.deckTitle}" aria-roledescription="${zh?'幻灯片':'slideshow'}">
+        <div class="deck-viewport" tabindex="0" aria-label="${zh?'左右滑动或用方向键翻页，回车放大':'Swipe or use the arrow keys. Press Enter to enlarge.'}">
+          ${c.deck.map((s,i)=>`<figure role="group" aria-label="${i+1} / ${n}"><img width="2240" height="1260" draggable="false" decoding="async" data-file="${s.file}" alt="${s.title}. ${s.alt}"></figure>`).join('')}
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="deck-prev" aria-label="${zh?'上一页':'Previous slide'}">‹</button>
+          <span class="deck-index"></span>
+          <button type="button" class="deck-next" aria-label="${zh?'下一页':'Next slide'}">›</button>
+          <button type="button" class="deck-expand"></button>
+        </div>
+        <div class="deck-caption" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+      </div>
     </div>
-  </figure>`;
-}
-function heoWorkflow(){
-  const zh=lang==='zh';
-  const stages=zh?[
-    ['composition','实验约束','XRD 晶相 · ICP 整体组成 · XPS 表面组成'],
-    ['structures','候选原子构型','约束采样 → MACE 弛豫 → 结构与能量'],
-    ['spectra','多吸收边谱学拟合','FEFF 模拟谱 + 实测 XANES'],
-    ['probability','构型概率分布','能量先验 + 谱学拟合 → 后验权重']
-  ]:[
-    ['composition','Experimental constraints','XRD phases · ICP bulk composition · XPS surface composition'],
-    ['structures','Candidate atomic structures','Constrained sampling → MACE relaxation → structures and energies'],
-    ['spectra','Multi-edge spectral fit','FEFF simulations + measured XANES'],
-    ['probability','Configuration probabilities','Energy prior + spectral fit → posterior weights']
-  ];
-  return `<section class="workflow-overview" id="workflow" aria-labelledby="workflow-title">
-    <details class="workflow-disclosure" id="heo-disclosure">
-      <summary>
-        <h2 id="workflow-title">${zh?'高熵氧化物催化剂工作流':'High-entropy oxide catalyst workflow'}</h2>
-        <span class="workflow-toggle"><span class="workflow-show">${zh?'查看详情':'View details'}</span><span class="workflow-hide">${zh?'收起详情':'Hide details'}</span><span class="workflow-chevron" aria-hidden="true">⌄</span></span>
-      </summary>
-      <figure class="heo-flow">
-        <figcaption><span>${zh?'图 1':'Figure 1'}</span><h3>${zh?'从原子构型到概率分布':'From atomic configurations to a probability distribution'}</h3></figcaption>
-        <ol class="heo-flow-steps">${stages.map(stage=>`<li>${heoStage(stage)}</li>`).join('')}</ol>
-      </figure>
-      ${labStory(true,zh)}
-      ${heoPerformanceFigure(zh)}
-    </details>
-  </section>`;
+    <dialog class="deck-reader" aria-label="${c.deckTitle}"></dialog>
+  </details></section>`;
 }
 function bindWorkflowGallery(){
-  const track=document.getElementById('workflow-track');
-  if(!track)return;
-  const total=track.children.length;
-  const previous=document.querySelector('[data-workflow-prev]');
-  const next=document.querySelector('[data-workflow-next]');
-  const counter=document.querySelector('[data-workflow-index]');
-  const current=()=>Math.min(total-1,Math.max(0,Math.round(track.scrollLeft/(track.clientWidth||1))));
-  const go=direction=>track.scrollTo({left:Math.min(total-1,Math.max(0,current()+direction))*track.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  const tabs=[...document.querySelectorAll('.lab-step')];
-  const select=index=>tabs.forEach((tab,i)=>{
-    tab.setAttribute('aria-pressed',String(i===index));
-    track.children[i].inert=i!==index;
+  const deck=document.querySelector('.research-deck');
+  if(!deck) return;
+  const details=deck.closest('details'),host=deck.parentNode,reader=details.querySelector('dialog');
+  const get=sel=>deck.querySelector(sel),rail=get('.deck-viewport'),prev=get('.deck-prev'),next=get('.deck-next'),more=get('.deck-expand');
+  const pages=text(project).deck,images=[...rail.querySelectorAll('img')],last=pages.length-1,zh=lang==='zh';
+  const limit=n=>Math.max(0,Math.min(last,n));
+  const label=()=>{more.textContent=reader.open?(zh?'退出全屏':'Close'):(zh?'全屏查看':'Full screen');};
+  let moving=false,scrollTimer;
+  function update(n){
+    deckState.index=n;
+    const cur=pages[n];
+    [n,n+1,n-1].forEach(i=>{
+      const img=images[i];
+      if(img && !img.hasAttribute('src')) img.src='assets/research/'+img.dataset.file;
+    });
+    images.forEach((img,i)=>img.parentElement.setAttribute('aria-hidden',String(i!==n)));
+    prev.disabled=n===0;next.disabled=n===last;
+    get('.deck-index').textContent=(n+1)+' / '+pages.length;
+    get('.deck-caption strong').textContent=cur.title;
+    get('.deck-caption span').textContent=cur.caption;
+    label();
+  }
+  function go(n,animate=false){
+    if(!details.open)return;
+    const i=limit(n);
+    update(i);
+    moving=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollTo({left:i*rail.clientWidth,behavior:moving?'smooth':'instant'});
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>{moving=false},500);
+  }
+  const align=()=>go(deckState.index);
+  const fit=new ResizeObserver(()=>{if(rail.isConnected&&rail.clientWidth)align()});
+  fit.observe(rail);
+  details.addEventListener('toggle',()=>{deckState.open=details.open;if(details.open)align()});
+  if(details.open)align();
+  prev.onclick=()=>go(deckState.index-1,true);
+  next.onclick=()=>go(deckState.index+1,true);
+  const fromScroll=()=>{
+    if(!rail.clientWidth||!details.open)return;
+    const n=limit(Math.round(rail.scrollLeft/rail.clientWidth));
+    if(n!==deckState.index)update(n);
+  };
+  rail.addEventListener('scroll',()=>{if(!moving)fromScroll()},{passive:true});
+  rail.addEventListener('scrollend',()=>{moving=false;fromScroll()});
+  function expand(){
+    if(reader.open){reader.close();return}
+    reader.append(deck);
+    reader.showModal();
+    document.documentElement.classList.add('reading-deck');
+    align();
+    more.focus({preventScroll:true});
+    if(deck.requestFullscreen)deck.requestFullscreen().catch(()=>{});
+  }
+  reader.addEventListener('close',()=>{
+    if(document.fullscreenElement===deck)document.exitFullscreen().catch(()=>{});
+    host.append(deck);
+    document.documentElement.classList.remove('reading-deck');
+    align();more.focus({preventScroll:true});
   });
-  select(0);
-  tabs.forEach((tab,i)=>tab.onclick=()=>go(i-current()));
-  track.querySelectorAll('[data-well]').forEach(button=>button.onclick=()=>{
-    track.querySelectorAll('[data-well]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-    track.querySelector('output').textContent=button.dataset.well;
+  reader.addEventListener('fullscreenchange',()=>{
+    if(reader.open&&!document.fullscreenElement)reader.close();
   });
-  previous.onclick=()=>go(-1);
-  next.onclick=()=>go(1);
-  track.addEventListener('scroll',()=>{
-    const index=current();
-    select(index);
-    counter.textContent=(index+1)+' / '+total;
-    previous.disabled=index===0;
-    next.disabled=index===total-1;
-  },{passive:true});
+  reader.addEventListener('click',e=>{if(e.target===reader)reader.close()});
+  more.onclick=expand;
+  let press;
+  rail.addEventListener('pointerdown',e=>{moving=false;press=[e.clientX,e.clientY]},{passive:true});
+  rail.onclick=e=>{if(press&&Math.hypot(press[0]-e.clientX,press[1]-e.clientY)<6)expand()};
+  deck.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    const n={ArrowRight:deckState.index+1,ArrowLeft:deckState.index-1,Home:0,End:last}[e.key];
+    if(n!==undefined){e.preventDefault();go(n,true)}
+    if(e.target===rail && ['Enter',' '].includes(e.key)){e.preventDefault();expand()}
+    if(e.key==='Escape'&&reader.open){e.preventDefault();reader.close()}
+  });
+  document.querySelector('.language').addEventListener('click',()=>{
+    fit.disconnect();clearTimeout(scrollTimer);deckState.open=details.open;
+    const before=details.getBoundingClientRect().top;
+    if(details.open&&before<innerHeight&&details.getBoundingClientRect().bottom>0)
+      requestAnimationFrame(()=>{const fresh=document.querySelector('.workflow-disclosure');if(fresh)scrollBy({top:fresh.getBoundingClientRect().top-before,behavior:'instant'})});
+  },{once:true});
 }
-function detail(){const p=project,c=text(p),i=data.projects.indexOf(p),prev=data.projects[(i+data.projects.length-1)%data.projects.length],next=data.projects[(i+1)%data.projects.length];return `<main id="main" class="wrap"><div class="detail-head"><div class="breadcrumb"><a href="${href('','work')}">← ${t().back}</a> / ${p.name}</div><div class="eyebrow">${c.meta}</div><h1>${p.name}</h1><div class="detail-subtitle">${c.subtitle}</div><p class="detail-intro">${c.intro}</p><div class="detail-meta"><div><span>${t().role}</span><p>${c.role}</p></div><div><span>${t().context}</span><p>${c.context}</p></div><div><span>${t().status}</span><p>${c.status}</p></div></div></div>${p.id==='deepassemble'?deepAssembleDemo():visual(p,'detail-visual')}<div class="detail-layout"><aside class="detail-aside" aria-label="${lang==='zh'?'页面目录':'On this page'}"><a href="#overview">01 / ${t().overview}</a><a href="#method">02 / ${t().method}</a><a href="#contribution">03 / ${t().contribution}</a><a href="#validation">04 / ${t().validation}</a><a href="#technical">05 / ${t().technical}</a>${p.doi?`<a class="text-link" href="${p.doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a>`:''}</aside><div class="detail-body">${p.id==='deepassemble'?deepAssembleOverview():p.id==='heo'?heoWorkflow():''}<section id="overview"><h2>${t().overview}</h2><p>${c.overview}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></section><section id="method"><h2>${t().method}</h2><div class="method-nav" role="tablist" aria-label="${t().method}">${c.steps.map((s,j)=>`<button role="tab" data-step="${j}" id="step-${j}" aria-controls="method-panel" aria-selected="${j===step}" class="${j===step?'active':''}"><b>0${j+1}</b>${s.title}</button>`).join('')}</div><div class="method-content" id="method-panel" role="tabpanel" aria-labelledby="step-${step}">${methodContent()}</div><p class="note">${t().workflowNote}</p></section><section id="contribution"><h2>${t().contribution}</h2><div class="contribution"><ul>${c.contributions.map(x=>`<li>${x}</li>`).join('')}</ul></div></section><section id="validation"><h2>${t().validation}</h2><div class="outcome-grid">${c.outcomes.map(o=>`<div class="outcome"><div class="big">${o.big}</div><p>${o.text}</p></div>`).join('')}</div></section><section id="technical"><h2>${t().technical}</h2>${c.technical.map((o,j)=>`<details class="accordion" ${j===0?'open':''}><summary>${o.title}</summary><p>${o.text}</p></details>`).join('')}</section><div class="next-project"><a href="${href(prev.id+'.html')}">← ${prev.name}</a><a href="${href(next.id+'.html')}">${next.name} →</a></div></div></div></main>`}
+function technicalDetail(o,j){
+  const code=o.code?`<div class="outline-code"><span>${lang==='zh'?'算法示意 · 伪代码':'Illustrative pseudocode'}</span><pre tabindex="0"><code>${o.code.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</code></pre></div><p>${o.note}</p>`:'';
+  return `<details class="accordion" ${j===0?'open':''}><summary>${o.title}</summary><p>${o.text}</p>${code}</details>`;
+}
+
+function detail(){const p=project,c=text(p),i=data.projects.indexOf(p),prev=data.projects[(i+data.projects.length-1)%data.projects.length],next=data.projects[(i+1)%data.projects.length];return `<main id="main" class="wrap"><div class="detail-head"><div class="breadcrumb"><a href="${href('','work')}">← ${t().back}</a> / ${p.name}</div><div class="eyebrow">${c.meta}</div><h1>${p.name}</h1><div class="detail-subtitle">${c.subtitle}</div><p class="detail-intro">${c.intro}</p><div class="detail-meta"><div><span>${t().role}</span><p>${c.role}</p></div><div><span>${t().context}</span><p>${c.context}</p></div><div><span>${t().status}</span><p>${c.status}</p></div></div></div>${p.id==='deepassemble'?deepAssembleDemo():visual(p,'detail-visual')}<div class="detail-layout"><aside class="detail-aside" aria-label="${lang==='zh'?'页面目录':'On this page'}"><a href="#overview">01 / ${t().overview}</a><a href="#method">02 / ${t().method}</a><a href="#contribution">03 / ${t().contribution}</a><a href="#validation">04 / ${t().validation}</a><a href="#technical">05 / ${t().technical}</a>${p.doi?`<a class="text-link" href="${p.doi}" target="_blank" rel="noopener noreferrer">${t().paper}</a>`:''}</aside><div class="detail-body">${c.deck?researchDeck(c):''}<section id="overview"><h2>${t().overview}</h2><p>${c.overview}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></section><section id="method"><h2>${t().method}</h2><div class="method-nav" role="tablist" aria-label="${t().method}">${c.steps.map((s,j)=>`<button role="tab" data-step="${j}" id="step-${j}" aria-controls="method-panel" aria-selected="${j===step}" class="${j===step?'active':''}"><b>0${j+1}</b>${s.title}</button>`).join('')}</div><div class="method-content" id="method-panel" role="tabpanel" aria-labelledby="step-${step}">${methodContent()}</div>${c.deck?'':'<p class="note">'+t().workflowNote+'</p>'}</section><section id="contribution"><h2>${t().contribution}</h2><div class="contribution"><ul>${c.contributions.map(x=>`<li>${x}</li>`).join('')}</ul></div></section><section id="validation"><h2>${t().validation}</h2><div class="outcome-grid">${c.outcomes.map(o=>`<div class="outcome"><div class="big">${o.big}</div><p>${o.text}</p></div>`).join('')}</div></section><section id="technical"><h2>${t().technical}</h2>${c.technical.map(technicalDetail).join('')}</section><div class="next-project"><a href="${href(prev.id+'.html')}">← ${prev.name}</a><a href="${href(next.id+'.html')}">${next.name} →</a></div></div></div></main>`}
 function interview(){
 const zh=lang==='zh';let content='';
 if(slide===0)content=`<div><div class="eyebrow">${t().eyebrow}</div><h1>${zh?'胡鸿<br>科研与工程经历':'Hong Hu<br>Research & engineering'}</h1><p>${zh?'重庆科技大学 · 电子信息硕士研究生<br>北京大学深圳研究生院 · 新材料学院联培':'Master’s student · Electronic Information, CQUST<br>Joint research training · PKU Shenzhen Graduate School'}</p><div class="tags"><span class="tag">AI for Science</span><span class="tag">Scientific agents</span><span class="tag">Time-series learning</span></div><p>${zh?'预计 2027 年硕士毕业':'Expected master’s completion: 2027'}</p></div><img class="slide-portrait" src="assets/portrait.jpg" alt="${t().name}">`;
@@ -251,6 +216,6 @@ function render(){document.documentElement.lang=lang;
 function toast(s){const el=document.querySelector('.toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 function showStep(n,focus=false){step=(n+4)%4;document.querySelectorAll('[data-step]').forEach(b=>{const active=Number(b.dataset.step)===step;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));if(active&&focus)b.focus()});const panel=document.getElementById('method-panel');panel.innerHTML=methodContent();panel.setAttribute('aria-labelledby','step-'+step)}
 function changeSlide(n){slide=Math.min(slideCount-1,Math.max(0,n));const url=new URL(location.href);url.searchParams.set('slide',slide+1===1?'0':String(slide));history.replaceState(null,'',url);render()}
-function bind(){bindWorkflowGallery();if(project?.id==='heo')window.bindHeoIllustrations();const demo=document.getElementById('demo-video');if(demo)document.querySelectorAll('[data-demo-time]').forEach(button=>{button.onclick=()=>{demo.currentTime=Number(button.dataset.demoTime);demo.play().catch(()=>{});};});document.querySelector('.language').onclick=()=>{lang=lang==='en'?'zh':'en';store('honghu-language',lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()};document.querySelector('.menu-toggle').onclick=e=>{const n=document.querySelector('.nav');n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(n.classList.contains('open')))};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const y=scrollY;view=b.dataset.view;store('honghu-view',view);render();window.scrollTo({top:y,behavior:'instant'})});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(data.email);toast(t().copied)}catch{toast(t().copyFailed)}});document.querySelectorAll('[data-step]').forEach(b=>{b.onclick=()=>showStep(Number(b.dataset.step));b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showStep(step+(e.key==='ArrowRight'?1:-1),true)}}});document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>changeSlide(Number(b.dataset.slide)));const prev=document.querySelector('[data-prev]'),next=document.querySelector('[data-next]'),fs=document.querySelector('[data-fullscreen]');if(prev)prev.onclick=()=>changeSlide(slide-1);if(next)next.onclick=()=>changeSlide(slide+1);if(fs)fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast(lang==='zh'?'可按 F11 进入浏览器全屏':'Use F11 for browser full screen')}}}
+function bind(){bindWorkflowGallery();const demo=document.getElementById('demo-video');if(demo)document.querySelectorAll('[data-demo-time]').forEach(button=>{button.onclick=()=>{demo.currentTime=Number(button.dataset.demoTime);demo.play().catch(()=>{});};});document.querySelector('.language').onclick=()=>{lang=lang==='en'?'zh':'en';store('honghu-language',lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()};document.querySelector('.menu-toggle').onclick=e=>{const n=document.querySelector('.nav');n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(n.classList.contains('open')))};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const y=scrollY;view=b.dataset.view;store('honghu-view',view);render();window.scrollTo({top:y,behavior:'instant'})});document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(data.email);toast(t().copied)}catch{toast(t().copyFailed)}});document.querySelectorAll('[data-step]').forEach(b=>{b.onclick=()=>showStep(Number(b.dataset.step));b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showStep(step+(e.key==='ArrowRight'?1:-1),true)}}});document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>changeSlide(Number(b.dataset.slide)));const prev=document.querySelector('[data-prev]'),next=document.querySelector('[data-next]'),fs=document.querySelector('[data-fullscreen]');if(prev)prev.onclick=()=>changeSlide(slide-1);if(next)next.onclick=()=>changeSlide(slide+1);if(fs)fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast(lang==='zh'?'可按 F11 进入浏览器全屏':'Use F11 for browser full screen')}}}
 document.addEventListener('keydown',e=>{if(!isInterview||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();changeSlide(slide+1)}if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(slide-1)}if(e.key==='Escape'&&!document.fullscreenElement)location.href=href()});render();if(project?.id==='deepassemble'&&location.hash==='#demo')document.getElementById('demo')?.scrollIntoView();
 })();
